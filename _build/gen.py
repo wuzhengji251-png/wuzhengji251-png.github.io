@@ -100,4 +100,4 @@ page('about','關於與資料來源｜算清楚財經工具','算清楚財經工
 <h2>資料來源</h2><p>當沖證交稅 0.15% 實施到 2027 年底：<a href="https://www.ctee.com.tw/news/20250101700052-430104">工商時報報導</a>。稅率和費率可能會改，最後檢查日期：2026 年 12 月 23 日。</p><p>加班費倍率和工時上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條。最後檢查日期：2026 年 12 月 24 日。</p>''')
 (O/'style.css').write_text(CSS,encoding='utf-8');(O/'common.js').write_text(JS,encoding='utf-8')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n')
-(O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{x}</loc></url>' for x in ['']+[s+'.html' for s,_ in NAV]+['about.html','order-merge/'])+'</urlset>\n')
+(O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{x}</loc></url>' for x in ['']+[s+'.html' for s,_ in NAV]+['about.html','order-merge/','reel/','reel/exist-27-22.html'])+'</urlset>\n')

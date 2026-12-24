@@ -1,0 +1,22 @@
+{"checked":"2026-12-24",
+"calendar":[
+{"m":"2026-12","brand":"SHIMANO","name":"OCEA JIGGER CT","zh":"船釣鐵板用兩軸捲線器","price":"96,000～98,000","note":"官網寫 12 月上市","url":"https://fish.shimano.com/ja-JP/product/reel/ryojikuoffshorefuneishidailarge/a075f000044tyboqao.html"},
+{"m":"2026-12","brand":"DAIWA","name":"TOURNAMENT ISO LBD","zh":"磯釣手煞車捲線器，4 款","price":"112,000","note":"原訂 11 月，延到 12 月下旬","url":"https://www.daiwa.com/jp/product/f1ybpmi"},
+{"m":"2026-12","brand":"DAIWA","name":"27 ZILLION SV TW 100","zh":"小烏龜，6 款，自重 175 g","price":"54,500","note":"","url":"https://www.daiwa.com/jp/product/1vj7bqs"},
+{"m":"2026-12","brand":"DAIWA","name":"27 STEEZ BF TW POWERTUNE","zh":"輕量餌用小烏龜，4 款，自重 150 g","price":"86,300","note":"","url":"https://www.daiwa.com/jp/product/jfo938l"},
+{"m":"2027-01","brand":"SHIMANO","name":"27 SAHARA","zh":"入門紡車捲線器，12 款","price":"11,600～14,400","note":"","url":"https://fish.shimano.com/ja-JP/product/reel/hanyouspinning/a075f00003slx8wqac.html"},
+{"m":"2027-01","brand":"SHIMANO","name":"27 METANIUM（右手搖）","zh":"小烏龜，3 款，自重 175 g","price":"58,000","note":"","url":"https://fish.shimano.com/ja-JP/product/reel/baitlurecasting/a075f00004dfpqeqad.html"},
+{"m":"2027-02","brand":"SHIMANO","name":"27 METANIUM（左手搖）","zh":"小烏龜，3 款，自重 175 g","price":"58,000","note":"","url":"https://fish.shimano.com/ja-JP/product/reel/baitlurecasting/a075f00004dfpqeqad.html"},
+{"m":"2027-02","brand":"DAIWA","name":"27 EXIST 第一批","zh":"旗艦紡車捲線器：ST SF 全部 5 款、LT2000S 和 LT2500S 共 6 款","price":"99,000～104,000","note":"","url":"https://www.daiwa.com/jp/product/qljshsl"},
+{"m":"2027-02","brand":"DAIWA","name":"27 LAGUNA","zh":"入門紡車捲線器，10 款","price":"7,200～8,400","note":"","url":"https://www.daiwa.com/jp/product/rursl9e"},
+{"m":"2027-02","brand":"DAIWA","name":"27 SEABORG 200J","zh":"小型電動捲線器，左右手共 2 款，自重 505 g","price":"109,000","note":"","url":"https://www.daiwa.com/jp/product/ozy0iu4"},
+{"m":"2027-02","brand":"DAIWA","name":"25 SALTIGA 25000-H DF","zh":"大型紡車捲線器，現有系列增加 1 款","price":"185,000","note":"","url":"https://www.daiwa.com/jp/product/i25pggl"},
+{"m":"2027-03","brand":"DAIWA","name":"27 EXIST 第二批","zh":"PC LT2500D、LT3000、LT4000-XH、HD LT4000D-XH 等 6 款","price":"101,000～114,000","note":"","url":"https://www.daiwa.com/jp/product/qljshsl"},
+{"m":"2027-04","brand":"DAIWA","name":"27 EXIST 第三批","zh":"PC LT3000D、HD LT3000-XH、HD LT4000D、HD LT5000D 等 7 款","price":"103,000～118,000","note":"","url":"https://www.daiwa.com/jp/product/qljshsl"}],
+"exist27":[
+["ST SF1000S-P",140,61,4.9,3,"0.3-200",99000,2],["ST SF2000SS-P",140,64,4.9,3,"0.3-200",99000,2],["ST SF2000SS-H",140,74,5.7,3,"0.3-200",99000,2],["ST SF2500SS",145,72,5.1,3,"0.4-200",100000,2],["ST SF2500SS-H",145,80,5.7,3,"0.4-200",100000,2],
+["LT2000S-P",155,64,4.9,5,"0.4-200",99000,2],["LT2000S-H",155,74,5.7,5,"0.4-200",99000,2],["LT2500S",160,72,5.1,5,"0.6-200",100000,2],["LT2500S-DH",170,72,5.1,5,"0.6-200",104000,2],["LT2500S-H",160,80,5.7,5,"0.6-200",100000,2],["LT2500S-XH",160,87,6.2,5,"0.6-200",100000,2],
+["PC LT2500D",180,73,5.2,10,"1.2-300",101000,3],["PC LT2500D-XH",180,84,6.0,10,"1.2-300",101000,3],["LT3000",185,77,5.2,10,"1-200",102000,3],["LT3000-XH",185,90,6.0,10,"1-200",102000,3],["PC LT3000D",200,77,5.1,10,"1.5-300",103000,4],["PC LT3000D-XH",200,93,6.2,10,"1.5-300",103000,4],["LT4000-XH",210,99,6.2,12,"1.5-200",104000,3],
+["HD LT3000-XH",205,90,6.0,10,"1-200",112000,4],["HD PC LT3000D-XH",220,93,6.2,10,"1.5-300",113000,4],["HD LT4000D",235,82,5.1,12,"2.0-300",114000,4],["HD LT4000D-XH",235,99,6.2,12,"2.0-300",114000,3],["HD LT5000D-C",240,87,5.1,12,"2.5-300",118000,4],["HD LT5000D-CXH",240,105,6.2,12,"2.5-300",118000,4]],
+"exist22":{
+"LT2000S-P":[155,64,4.9,5,"0.4-200","LT2000S-P"],"LT2000S-H":[155,76,5.8,5,"0.4-200","LT2000S-H"],"LT2500S":[160,72,5.1,5,"0.6-200","LT2500S"],"LT2500S-H":[160,82,5.8,5,"0.6-200","LT2500S-H"],"LT2500S-XH":[160,87,6.2,5,"0.6-200","LT2500S-XH"],"LT2500S-DH":[170,72,5.1,5,"0.6-200","LT2500S-DH"],"PC LT2500":[175,73,5.2,10,"0.8-200","PC LT2500D"],"LT3000S":[180,77,5.2,10,"0.8-200","LT3000"],"PC LT3000":[190,77,5.2,10,"1-200","PC LT3000D"],"PC LT3000-XH":[190,93,6.2,10,"1-200","PC LT3000D-XH"],"LT4000-XH":[205,99,6.2,10,"1.5-200","LT4000-XH"],"LT5000-C":[220,87,5.2,10,"2-300","HD LT5000D-C"],"LT5000-CXH":[220,105,6.2,10,"2-300","HD LT5000D-CXH"]}}
