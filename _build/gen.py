@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,html,datetime
 O=Path(__file__).resolve().parent.parent;U='https://wuzhengji251-png.github.io/'
-NAV=[('stock','股票損益'),('dca','定期定額'),('loan','貸款月付'),('irr','儲蓄險利率'),('card','卡費還款'),('goal','存錢目標'),('news','每日財金')]
+NAV=[('overtime','加班費'),('stock','股票損益'),('dca','定期定額'),('loan','貸款月付'),('irr','儲蓄險利率'),('card','卡費還款'),('goal','存錢目標'),('news','每日財金')]
 CSS=''':root{color-scheme:light dark;--bg:light-dark(#fff,#12181b);--ink:light-dark(#1b2528,#e8eeec);--mut:light-dark(#566469,#a3b1b2);--line:light-dark(#cdd7d5,#36464a);--book:light-dark(#e3f0ea,#1c2d2a);--deep:light-dark(#14543f,#8fd3b6);--up:light-dark(#b8231f,#ff8f87);--down:light-dark(#0f6b3f,#74d39f)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .in{max-width:1000px;margin:auto;padding-inline:max(18px,4vw)}a{color:var(--deep)}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.25;font-weight:800;text-wrap:balance}h2{font-size:22px;line-height:1.4;margin:36px 0 8px}
@@ -9,7 +9,7 @@ header{border-bottom:1px solid var(--line)}header .in{display:flex;flex-wrap:wra
 main{padding-block:36px 56px}.lead{color:var(--mut);margin-top:10px;max-width:38em}main p+p{margin-top:12px}main>p,main li{max-width:40em}
 .tool{display:grid;grid-template-columns:1fr 1fr;margin-top:26px;border:1px solid var(--line);border-radius:6px;overflow:hidden}form{padding:22px;display:grid;gap:14px;align-content:start}label{display:block;font-size:15px;color:var(--mut)}
 input,select{display:block;width:100%;min-height:46px;margin-top:4px;font:inherit;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding-inline:12px}:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-.res{background:var(--book);padding:22px}.big{font-size:clamp(34px,6vw,50px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.up{color:var(--up)}.down{color:var(--down)}dl{margin:16px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.res{background:var(--book);padding:22px}.big{font-size:clamp(34px,6vw,50px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.up{color:var(--up)}.down{color:var(--down)}dl{margin:16px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:15px;color:var(--mut)}.rows{margin-top:28px;border-top:2px solid var(--ink)}.rows a{display:grid;grid-template-columns:minmax(0,13em) 1fr;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.rows b{font-size:20px;color:var(--deep)}.rows a:hover b{text-decoration:underline}.rows span{color:var(--mut)}
 .eg{background:var(--book);border-radius:6px;padding:22px;margin-top:26px;display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end}
 footer{border-top:1px solid var(--line);padding-block:22px;font-size:15px;color:var(--mut)}.it{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:4px 24px}.it b.num{font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}.it h3{margin:0;font-size:19px;line-height:1.45}.it p{margin-top:6px}@media(max-width:700px){.it{grid-template-columns:minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}.rows a,.eg{grid-template-columns:minmax(0,1fr)}header .b{width:100%}header .in{gap:0 18px}}
@@ -34,13 +34,27 @@ def tool(f,lab): return f'<div class="tool"><form>{f}</form><div class="res" ari
 page('index','算清楚財經工具｜股票損益、定期定額、貸款試算','免費的財經小工具：扣掉手續費和稅的股票損益、定期定額複利、貸款月付金、儲蓄險真實年利率。不用註冊，資料不會上傳。','''
 <h1>投資和貸款，先把錢算清楚</h1><p class="lead">免費、不用註冊。你輸入的數字只在自己的手機或電腦上計算，不會上傳。</p>
 <div class="eg"><div><p>股票 100 元買、101 元賣，一張好像賺 1,000 元</p><p class="note">扣掉手續費和證交稅（手續費沒有折扣），實際只賺</p></div><p class="big up">412 元</p></div>
-<div class="rows"><a href="stock.html"><b>股票損益試算</b><span>扣掉手續費和證交稅後賺多少，要漲到幾元才不賠</span></a><a href="dca.html"><b>定期定額試算</b><span>每月存一筆，幾年後有多少，扣掉通膨又剩多少</span></a><a href="loan.html"><b>貸款月付試算</b><span>每月要還多少、總共付多少利息，把開辦費也算進去</span></a><a href="irr.html"><b>儲蓄險真實年利率</b><span>繳幾年、領回多少，換算成一年到底幾 %</span></a><a href="card.html"><b>卡費還款試算</b><span>卡費沒繳完，多久還得完、多付多少利息</span></a><a href="goal.html"><b>存錢目標試算</b><span>想存到一筆錢，每個月要存多少</span></a><a href="news.html"><b>每日財金重點</b><span>台股收盤、利率和經濟數據，附來源</span></a><a href="order-merge/"><b>網拍訂單合併</b><span>把兩個賣場的訂單檔合成一份 Excel，算出營業額</span></a></div>''')
+<div class="rows"><a href="overtime.html"><b>輪班加班費試算</b><span>平日、休息日、國定假日一次算，看看津貼沒算進去會少領多少</span></a><a href="stock.html"><b>股票損益試算</b><span>扣掉手續費和證交稅後賺多少，要漲到幾元才不賠</span></a><a href="dca.html"><b>定期定額試算</b><span>每月存一筆，幾年後有多少，扣掉通膨又剩多少</span></a><a href="loan.html"><b>貸款月付試算</b><span>每月要還多少、總共付多少利息，把開辦費也算進去</span></a><a href="irr.html"><b>儲蓄險真實年利率</b><span>繳幾年、領回多少，換算成一年到底幾 %</span></a><a href="card.html"><b>卡費還款試算</b><span>卡費沒繳完，多久還得完、多付多少利息</span></a><a href="goal.html"><b>存錢目標試算</b><span>想存到一筆錢，每個月要存多少</span></a><a href="news.html"><b>每日財金重點</b><span>台股收盤、利率和經濟數據，附來源</span></a><a href="order-merge/"><b>網拍訂單合併</b><span>把兩個賣場的訂單檔合成一份 Excel，算出營業額</span></a></div>''')
 page('stock','股票損益試算｜含手續費、證交稅與損益兩平價','輸入買賣價格和股數，算出扣掉手續費、證交稅後的實際損益與損益兩平價。支援股票、當沖和 ETF。','''
 <h1>股票損益試算</h1><p class="lead">算出扣掉手續費和證交稅後真正賺多少，以及要賣幾元才不賠。</p>'''+tool(fld('b','買進價格（元）',100)+fld('s','賣出價格（元）',101)+fld('q','股數（一張是 1,000 股）',1000,'1')+'<label>種類<select id="t"><option value="3">股票</option><option value="1.5">股票當沖</option><option value="1">股票型 ETF</option></select></label>'+fld('d','手續費折扣（沒有折扣填 10，6 折填 6）',10)+fld('m','單筆最低手續費（元）',20,'1'),'實際損益')+'''
 <h2>怎麼算的</h2><p>買進和賣出各收一次手續費，上限是成交金額的 0.1425%，很多券商有折扣。賣出時再收證券交易稅：股票 0.3%，股票型 ETF 0.1%。</p><p>現股當沖的證交稅目前減半為 0.15%，實施到 2027 年 12 月 31 日。</p>
 <h2>為什麼和券商的數字差幾元</h2><p>這裡的手續費和稅都是無條件捨去到整數。每家券商的捨去方式、折扣和最低手續費不同，零股的最低手續費也常常比較低，請以你的對帳單為準。損益兩平價沒有對應到股票的升降單位。</p>''',
 '''start(()=>{const b=v('b'),s=v('s'),q=v('q'),t=v('t')/1000,r=.001425*v('d')/10,m=v('m');if(!(b>0&&s>0&&q>0))return bad();const fl=x=>Math.floor(x+1e-6),fee=a=>Math.max(m,fl(a*r)),B=b*q,fb=fee(B),net=p=>{const S=p*q;return S-fee(S)-fl(S*t)-B-fb},S=s*q,n=net(s);
 const e=Math.ceil(solve(p=>-net(p),0,b*3+m*4/q)*100-1e-6)/100;show(n>0?'up':n<0?'down':'',(n>0?'賺 ':n<0?'賠 ':'')+nf(Math.abs(n))+' 元',[['報酬率',nf(n/(B+fb)*100,2)+'%'],['買進手續費',nf(fb)+' 元'],['賣出手續費',nf(fee(S))+' 元'],['證券交易稅',nf(fl(S*t))+' 元'],['不賠的賣價（約）',nf(e,2)+' 元']])})''')
+two=lambda a,b:f'<div class="two">{a}{b}</div>'
+page('overtime','輪班加班費試算｜平日、休息日、國定假日與夜班津貼','輸入月薪、夜班津貼和加班時數，算出平日、休息日、國定假日的加班費，並檢查公司有沒有少給。適用月薪制。','''
+<h1>輪班加班費試算</h1><p class="lead">算出這個月至少該領多少加班費，也看看公司沒把夜班津貼算進去時，你會少領多少。</p>'''+tool(two(fld('w','本薪（元／月）',36000,'1'),fld('a','固定津貼（元／月）',3000,'1'))+two(fld('d1','平日加班幾天',6,'1'),fld('h1','每天加班幾小時',2,'0.5'))+two(fld('d2','休息日上班幾天',1,'1'),fld('h2','每天上班幾小時',8,'0.5'))+two(fld('d3','國定假日上班幾天',0,'1'),fld('h3','每天上班幾小時',8,'0.5'))+fld('g','薪資單上的加班費（元，可以不填）','','1'),'這個月加班費至少')+'''
+<h2>哪些津貼要填進去</h2><p>夜班津貼、輪班津貼、全勤獎金這類因為工作而拿到的錢，勞動部說明應該算進加班費的基礎。只給你買點心的夜點費，可能不算工資。</p>
+<h2>休息日不一定是星期六</h2><p>輪班的人要看班表。每 7 天至少有 1 天「例假」和 1 天「休息日」，兩種的加班費不同，不確定時請問公司哪一天是哪一種。例假原則上不能上班，只有天災、突發事件等情況例外，所以這裡不計算。</p>
+<h2>怎麼算的</h2><p>每小時工資是（本薪＋固定津貼）÷ 240，再乘上倍數：</p><ul><li>平日加班：前 2 小時 4/3 倍，第 3、4 小時 5/3 倍。</li><li>休息日：前 2 小時 4/3 倍，第 3 到 8 小時 5/3 倍，第 9 小時起 8/3 倍。</li><li>國定假日：8 小時以內多給一天工資，超過 8 小時的部分照平日加班計算。</li></ul>
+<h2>這些情況不能直接用</h2><p>這裡假設月薪制，每天正常上班 8 小時。時薪制、一天 10 或 12 小時的變形工時、做二休二，或你選擇把加班換成補休，算法會不同。同一種加班每天時數不一樣時，請分次計算再相加。超過法定工時上限的部分，公司一樣要付加班費，這裡沒有計算。</p>
+<p>公司給得比較好，以公司的為準。算出來和薪資單差很多時，先請公司說明算法，也可以打勞動部 1955 專線詢問。</p>
+<p class="note">依據：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條，也可以用<a href="https://calcr2.mol.gov.tw/Monthly">勞動部試算系統</a>核對。最後檢查日期：2026 年 12 月 24 日。</p>''',
+'''start(()=>{const w=v('w'),a=v('a'),D=[1,2,3].map(i=>v('d'+i)),T=[1,2,3].map(i=>v('h'+i)),g=v('g');if(!(w>0&&a>=0&&[...D,...T,g].every(x=>x>=0)))return bad();
+if(D[0]&&T[0]>4)return show('','平日最多加班 4 小時',[]);if((D[1]&&T[1]>12)||(D[2]&&T[2]>12))return show('','一天最多上班 12 小時',[]);if(D[0]+D[1]+D[2]>31)return show('','天數超過一個月',[]);
+const m=Math.min,M=Math.max,wk=h=>(m(h,2)*4+M(0,h-2)*5)/3,rest=h=>(m(h,2)*4+M(0,m(h,8)-2)*5+M(0,h-8)*8)/3,hol=h=>h>0?8+wk(M(0,h-8)):0,U=[D[0]*wk(T[0]),D[1]*rest(T[1]),D[2]*hol(T[2])],u=U[0]+U[1]+U[2],H=(w+a)/240,t=H*u,L=w/240*u,ot=D[0]*T[0]+D[1]*T[1]+D[2]*M(0,T[2]-8);
+const R=[['每小時工資',nf(H,2)+' 元'],['平日加班',nf(H*U[0])+' 元'],['休息日',nf(H*U[1])+' 元'],['國定假日',nf(H*U[2])+' 元']];if(a>0&&u>0)R.push(['公司只用本薪算，會少給',nf(t-L)+' 元']);if(g>0){const x=Math.round(t)-g;R.push([x>0?'薪資單比試算少':'薪資單比試算多',nf(Math.abs(x))+' 元'])}
+R.push(['加班時數',nf(ot,ot%1?1:0)+' 小時'+(ot>54?'，超過每月 54 小時上限':ot>46?'，超過一般每月 46 小時上限':'')]);show('',nf(t)+' 元',R)})''')
 page('dca','定期定額試算｜每月投資幾年後有多少','輸入每月投資金額、年化報酬率和年數，算出期末金額、總投入、獲利，以及扣掉通膨後的購買力。','''
 <h1>定期定額試算</h1><p class="lead">每月存一筆，看看幾年後可能有多少，以及那筆錢換成今天的購買力是多少。</p>'''+tool(fld('p','一開始先投入（元）',0,'1')+fld('c','每月投入（元）',5000,'1')+fld('r','假設年化報酬率（%）',5,'any',-50)+fld('y','投資幾年',20,'1')+fld('i','假設每年通膨（%）',2),'期末金額')+'''
 <h2>報酬率要填多少</h2><p>沒有人知道未來的報酬率。建議填三次看看：一次保守、一次普通、一次填負數，三個結果都能接受，再決定要不要投入。</p>
@@ -81,7 +95,7 @@ page('about','關於與資料來源｜算清楚財經工具','算清楚財經工
 <h1>關於這個網站</h1><p class="lead">由「報表小幫手」製作，使用 AI 協助開發。工具都是免費的。</p>
 <h2>這裡不做的事</h2><p>不推薦股票，不報明牌，不帶群組，也不代操。如果有人用這個網站的名義找你投資，請不要相信。</p>
 <h2>隱私</h2><p>你輸入的數字只在你的瀏覽器裡計算，網站不會收到。網站放在 GitHub Pages，GitHub 可能會記錄訪客的 IP 位址。</p>
-<h2>資料來源</h2><p>當沖證交稅 0.15% 實施到 2027 年底：<a href="https://www.ctee.com.tw/news/20250101700052-430104">工商時報報導</a>。稅率和費率可能會改，最後檢查日期：2026 年 12 月 23 日。</p>''')
+<h2>資料來源</h2><p>當沖證交稅 0.15% 實施到 2027 年底：<a href="https://www.ctee.com.tw/news/20250101700052-430104">工商時報報導</a>。稅率和費率可能會改，最後檢查日期：2026 年 12 月 23 日。</p><p>加班費倍率和工時上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條。最後檢查日期：2026 年 12 月 24 日。</p>''')
 (O/'style.css').write_text(CSS,encoding='utf-8');(O/'common.js').write_text(JS,encoding='utf-8')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n')
 (O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{x}</loc></url>' for x in ['']+[s+'.html' for s,_ in NAV]+['about.html','order-merge/'])+'</urlset>\n')
