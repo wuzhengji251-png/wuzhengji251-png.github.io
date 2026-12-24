@@ -46,19 +46,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </div></main>
 <script>{
 const FISH=[
- {n:'竹筴魚',q:'「我只是路過吃個宵夜。」',w:[.15,.45],p:.62,len:60,h:.3,top:'#5b8f8c',low:'#f1efdc',fin:'#d9b84a',odds:3},
- {n:'黑鯛',q:'「你用什麼餌？難吃。」',w:[.6,2.6],p:.8,len:78,h:.5,top:'#4b5560',low:'#c9d0d2',fin:'#39424b',odds:3},
+ {n:'竹筴魚',q:'「這麼小也要釣，你缺這餐？」',w:[.15,.45],p:.62,len:60,h:.3,top:'#5b8f8c',low:'#f1efdc',fin:'#d9b84a',odds:3},
+ {n:'黑鯛',q:'「餌很難吃，給你一顆星。」',w:[.6,2.6],p:.8,len:78,h:.5,top:'#4b5560',low:'#c9d0d2',fin:'#39424b',odds:3},
  {n:'鬼頭刀',q:'「頭大不行嗎？」',w:[4,12],p:.97,len:122,h:.33,top:'#1f9a6d',low:'#f5d63d',fin:'#1b5fa8',odds:2},
- {n:'紅甘',q:'「拍照可以，不要修圖。」',w:[5,20],p:1.05,len:122,h:.36,top:'#7d5a4c',low:'#eed9c4',fin:'#c98a2b',odds:2},
- {n:'牛港鰺',q:'「我故意讓你的。」',w:[8,35],p:1.15,len:136,h:.5,top:'#4d6675',low:'#dfe6e6',fin:'#2d3c46',odds:1},
+ {n:'紅甘',q:'「等等一定會跟人家說我有 50 公斤。」',w:[5,20],p:1.05,len:122,h:.36,top:'#7d5a4c',low:'#eed9c4',fin:'#c98a2b',odds:2},
+ {n:'牛港鰺',q:'「我讓你的，不要得意。」',w:[8,35],p:1.15,len:136,h:.5,top:'#4d6675',low:'#dfe6e6',fin:'#2d3c46',odds:1},
  {n:'上班族魚',j:'office',q:'「拜託放我回去，明天還要開會。」',w:[.8,3],p:.85,len:100,h:.42,top:'#5a7488',low:'#dfe7ea',fin:'#3d5263',odds:2},
  {n:'睡過頭的魚',j:'sleepy',q:'「幾點了……再五分鐘。」',w:[.5,2],p:.7,len:92,h:.45,top:'#8d7bb5',low:'#ece4f5',fin:'#6c5a96',odds:2},
- {n:'一隻拖鞋',j:'slipper',q:'只有左腳。右腳要再釣一次。',w:[.2,.5],p:.66,len:70,h:.4,odds:2},
+ {n:'一隻拖鞋',j:'slipper',q:'釣半天釣到一隻拖鞋。還只有左腳。',w:[.2,.5],p:.66,len:70,h:.4,odds:2},
  {n:'還在響的手機',j:'phone',q:'來電顯示：媽。未接 47 通。',w:[.18,.25],p:.75,len:64,h:.45,odds:2},
- {n:'一台冷氣',j:'aircon',q:'還會冷。難怪這裡海水那麼涼。',w:[28,42],p:1.08,len:130,h:.42,odds:1.5},
- {n:'馬桶',j:'toilet',q:'請不要問它是從哪裡來的。',w:[22,38],p:1.02,len:118,h:.52,odds:1.5},
- {n:'別人的釣竿',j:'rod',q:'對岸有個阿伯一直在看你。',w:[.3,.9],p:.95,len:110,h:.28,odds:1.5}];
-const TALK=['就這？','你手在抖喔','我媽叫我回家了','你線是買最便宜的吧','我還沒出力欸','換個大人來','慢慢來，我不趕','你旁邊那個比較會釣','等等，我鞋帶掉了','再拉我要叫了喔','你餌過期了啦','欸你褲子拉鍊','我投降……騙你的'];
+ {n:'一台冷氣',j:'aircon',q:'恭喜，你釣到電費。',w:[28,42],p:1.08,len:130,h:.42,odds:1.5},
+ {n:'馬桶',j:'toilet',q:'你的釣魚生涯，沖掉了。',w:[22,38],p:1.02,len:118,h:.52,odds:1.5},
+ {n:'別人的釣竿',j:'rod',q:'你自己的都不會用，還釣別人的。',w:[.3,.9],p:.95,len:110,h:.28,odds:1.5}];
+const TALK=['你好爛','就這？','你很無聊嗎','拉啊，沒吃飯喔','手抖什麼抖','你釣技跟拖鞋一樣','換人啦','我阿嬤都比你會拉','不會釣就回家','笑死，拉不動','你線買最便宜的吧','欸你褲子拉鍊','旁邊那個比你強','我投降……騙你的'];
 /*SIM*/
 const R=(a,b)=>a+Math.random()*(b-a);
 function newFight(f){return{f,t:35,d:R(26,38),stam:1,surge:true,next:1.6,over:0,slack:0,time:0,max:0,end:''}}
@@ -184,7 +184,8 @@ function loop(now){
  else if(state==='bite'){timer-=dt;if(timer<=0){say('慢了一步，再等等');state='wait';timer=R(1.6,3.2);btn('等一下…',1)}}
  else if(state==='fight'){step(s,hold,dt);
   tt-=dt;if(tt<=0){if(talk){talk='';tt=R(.7,1.5)}else{const o=TALK.filter(q=>!said.includes(q));talk=o[Math.floor(Math.random()*o.length)]||'……';said.push(talk);tt=2.1}}
-  if(s.t>88)say('快斷了，放開！',1);else if(s.surge)say('衝了！放開讓牠跑',1);else if(s.slack>.4)say('線太鬆，快收！',1);else if(s.next<.4)say('小心…');else say('牠累了，按住收線');
+  if(s.t>88)say('放手！要斷了！',1);else if(s.surge)say('放手！',1);else if(s.slack>.4)say('按住！要跑了！',1);else if(s.next<.4)say('準備放手…');else say('按住！');
+  btn(s.surge||s.t>88?'放開！':'按住！',s.surge||s.t>88);
   tick-=dt;if(tick<=0){if(s.surge&&!hold){beep(1500,.025,.06);tick=.045}else if(hold){beep(420,.02,.03);tick=s.surge?.25:.11}}
   if(s.t>88)buzz(25);if(s.end)finish()}
  $('pin').style.left=(state==='fight'?Math.min(100,s.t):0)+'%';
