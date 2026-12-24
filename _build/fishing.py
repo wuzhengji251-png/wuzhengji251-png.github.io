@@ -43,7 +43,7 @@ def page(f,title,desc,hero,body,js=''):
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
 <body><header><div class="in"><a class="b" href="index.html">釣具新品日曆</a>{nav}</div></header><div class="hero"><div class="in">{hero}</div>{WAVE}</div>{body}
-<footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，目前沒有放廣告或分潤連結。</p><p>官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}</body></html>''',encoding='utf-8')
+<footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，目前沒有放廣告或分潤連結。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def card(x):
     k={'新品':'<span class="k">全新</span>','加款':'<span class="k a">加款、加色</span>','':''}[x['kind']]
     return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div></article>'''

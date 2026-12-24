@@ -27,7 +27,7 @@ def page(slug,title,desc,body,js=''):
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
 <body><header><div class="in"><a class="b" href="index.html">算清楚財經工具</a>{nav}</div></header><main class="in">{body}</main>
-<footer><div class="in">試算結果只供參考，不是投資建議，也不推薦任何股票或商品。<a href="about.html">關於與資料來源</a></div></footer>{f'<script src="common.js"></script><script>{js}</script>' if js else ''}</body></html>''',encoding='utf-8')
+<footer><div class="in">試算結果只供參考，不是投資建議，也不推薦任何股票或商品。<a href="about.html">關於與資料來源</a></div></footer>{f'<script src="common.js"></script><script>{js}</script>' if js else ''}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def fld(i,l,val,step='any',mn=0): return f'<label>{l}<input id="{i}" type="number" inputmode="decimal" step="{step}" min="{mn}" value="{val}"></label>'
 def tool(f,lab): return f'<div class="tool"><form>{f}</form><div class="res" aria-live="polite"><p>{lab}</p><p class="big" id="big"></p><dl id="dl"></dl></div></div>'
 
@@ -96,7 +96,7 @@ page('news','每日財金重點｜台股、利率與經濟數據','每天整理�
 page('about','關於與資料來源｜算清楚財經工具','算清楚財經工具的製作者、計算方式、資料來源與隱私說明。','''
 <h1>關於這個網站</h1><p class="lead">由「報表小幫手」製作，使用 AI 協助開發。工具都是免費的。</p>
 <h2>這裡不做的事</h2><p>不推薦股票，不報明牌，不帶群組，也不代操。如果有人用這個網站的名義找你投資，請不要相信。</p>
-<h2>隱私</h2><p>你輸入的數字只在你的瀏覽器裡計算，網站不會收到。網站放在 GitHub Pages，GitHub 可能會記錄訪客的 IP 位址。</p>
+<h2>隱私</h2><p>你輸入的數字只在你的瀏覽器裡計算，網站不會收到。網站用 GoatCounter 統計每頁的瀏覽次數、從哪個網站來、瀏覽器和大概的國家地區，不使用 Cookie，也不會記錄你輸入的內容。網站放在 GitHub Pages，GitHub 可能會記錄訪客的 IP 位址。</p>
 <h2>資料來源</h2><p>當沖證交稅 0.15% 實施到 2027 年底：<a href="https://www.ctee.com.tw/news/20250101700052-430104">工商時報報導</a>。稅率和費率可能會改，最後檢查日期：2026 年 12 月 23 日。</p><p>加班費倍率和工時上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條。最後檢查日期：2026 年 12 月 24 日。</p>''')
 (O/'style.css').write_text(CSS,encoding='utf-8');(O/'common.js').write_text(JS,encoding='utf-8')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n')

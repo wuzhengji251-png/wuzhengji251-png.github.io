@@ -6,4 +6,4 @@
 <h2>報酬率要填多少</h2><p>沒有人知道未來的報酬率。建議填三次看看：一次保守、一次普通、一次填負數，三個結果都能接受，再決定要不要投入。</p>
 <h2>怎麼算的</h2><p>假設每個月初投入，報酬每月平均複利，沒有扣掉手續費、基金費用和稅。真實市場會上下波動，結果會和這裡不同，也可能虧損。</p></main>
 <footer><div class="in">試算結果只供參考，不是投資建議，也不推薦任何股票或商品。<a href="about.html">關於與資料來源</a></div></footer><script src="common.js"></script><script>start(()=>{const p=v('p'),c=v('c'),r=v('r')/100,n=Math.min(1200,Math.round(v('y')*12)),i=v('i')/100;if(!(n>0&&p+c>0&&r>-1&&i>-1))return bad();const m=Math.pow(1+r,1/12);let x=p;for(let k=0;k<n;k++)x=(x+c)*m;const inp=p+c*n,g=x-inp;
-show('',nf(x)+' 元',[['總共投入',nf(inp)+' 元'],[g<0?'虧損':'獲利',nf(Math.abs(g))+' 元'],['期末是投入的',nf(x/inp,2)+' 倍'],['換成今天的購買力',nf(x/Math.pow(1+i,n/12))+' 元']])})</script></body></html>
+show('',nf(x)+' 元',[['總共投入',nf(inp)+' 元'],[g<0?'虧損':'獲利',nf(Math.abs(g))+' 元'],['期末是投入的',nf(x/inp,2)+' 倍'],['換成今天的購買力',nf(x/Math.pow(1+i,n/12))+' 元']])})</script><script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

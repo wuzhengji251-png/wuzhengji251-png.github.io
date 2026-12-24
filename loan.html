@@ -6,4 +6,4 @@
 <h2>為什麼要看含費用的年利率</h2><p>有些貸款利率低，但開辦費高。把費用當成一開始就先扣掉的錢，再換算成年利率，兩個方案才能放在一起比。</p>
 <h2>怎麼算的</h2><p>採用本息平均攤還，每個月還一樣的金額，整段期間利率不變，沒有寬限期。銀行會處理尾數，實際金額可能差幾元，請以契約為準。</p></main>
 <footer><div class="in">試算結果只供參考，不是投資建議，也不推薦任何股票或商品。<a href="about.html">關於與資料來源</a></div></footer><script src="common.js"></script><script>start(()=>{const a=v('a'),r=v('r')/1200,n=Math.round(v('y')*12),f=v('f');if(!(a>0&&n>0&&f<a))return bad();const M=r?a*r/(1-Math.pow(1+r,-n)):a/n,pv=x=>x<1e-12?M*n:M*(1-Math.pow(1+x,-n))/x,e=solve(x=>pv(x)-(a-f),0,1)*1200;
-show('',nf(M)+' 元',[['還款期數',nf(n)+' 個月'],['總利息',nf(M*n-a)+' 元'],['利息加費用',nf(M*n-a+f)+' 元'],['總共要還',nf(M*n)+' 元'],['含費用的年利率（約）',nf(e,2)+'%']])})</script></body></html>
+show('',nf(M)+' 元',[['還款期數',nf(n)+' 個月'],['總利息',nf(M*n-a)+' 元'],['利息加費用',nf(M*n-a+f)+' 元'],['總共要還',nf(M*n)+' 元'],['含費用的年利率（約）',nf(e,2)+'%']])})</script><script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>

@@ -19,6 +19,9 @@
 | 2026-12-24 | 1 號產品：輪班加班費試算（overtime） | 觀察中 | 350 組隨機驗算通過；倍數可自行調整 |
 | 2026-12-24 | 2 號產品：釣具新品日曆（fishing/） | 觀察中 | 每天更新。資料在 `_build/gear.json`，執行 `python3 _build/fishing.py` 產生，用 `_build/verify.js` 對官網核對；只用 DAIWA、SHIMANO 官網資料，不複製文案和圖片，不寫沒試過的使用心得 |
 
+## 流量統計
+用內建瀏覽器打開 https://fishing-tw.goatcounter.com/ （要在登入狀態，已登出就請老闆自己登入）。看「Last week」的 Pages（每頁瀏覽）、Totals 和 Top referrers（從哪裡來）。從 2026-12-24 下午開始計算。公司的內建瀏覽器已設定不計入；測試時不要用其他瀏覽器反覆開網站，以免灌水。
+
 ## 文章
 | 日期 | 文章 |
 |---|---|

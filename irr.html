@@ -6,4 +6,4 @@
 <h2>怎麼看結果</h2><p>拿這個數字和同樣期間的定存利率比。提早解約通常會領得比較少，可以把「第幾年底領回」改成較早的年份，填保單上那一年的解約金，看看會不會虧。</p>
 <h2>怎麼算的</h2><p>這是內部報酬率（IRR）。假設每年年初繳費，領回那一年的年底一次拿到錢，中間沒有領回。分紅和宣告利率可能會變，填「保證」的金額會比較保守。保險的保障價值沒有算在裡面。</p></main>
 <footer><div class="in">試算結果只供參考，不是投資建議，也不推薦任何股票或商品。<a href="about.html">關於與資料來源</a></div></footer><script src="common.js"></script><script>start(()=>{const p=v('p'),n=Math.round(v('n')),m=Math.round(v('m')),l=v('l');if(!(p>0&&n>0&&n<=100&&m<=120&&l>0))return bad();if(m<n)return show('','領回要在繳完之後',[]);const e=Math.round(1e4*solve(r=>{let s=0;for(let i=0;i<n;i++)s+=p*Math.pow(1+r,m-i);return l-s},-.99,10))/100,g=l-p*n;
-show(e>0?'up':e<0?'down':'',nf(e,2)+'%',[['總共繳',nf(p*n)+' 元'],[g<0?'少拿回':'多拿回',nf(Math.abs(g))+' 元'],['期間',m+' 年']])})</script></body></html>
+show(e>0?'up':e<0?'down':'',nf(e,2)+'%',[['總共繳',nf(p*n)+' 元'],[g<0?'少拿回':'多拿回',nf(Math.abs(g))+' 元'],['期間',m+' 年']])})</script><script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
