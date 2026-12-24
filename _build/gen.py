@@ -2,7 +2,7 @@ from pathlib import Path
 import json,html,datetime
 O=Path(__file__).resolve().parent.parent;U='https://wuzhengji251-png.github.io/'
 NAV=[('overtime','加班費'),('stock','股票損益'),('dca','定期定額'),('loan','貸款月付'),('irr','儲蓄險利率'),('card','卡費還款'),('goal','存錢目標'),('news','每日財金')]
-CSS=''':root{color-scheme:light dark;--bg:light-dark(#fff,#12181b);--ink:light-dark(#1b2528,#e8eeec);--mut:light-dark(#566469,#a3b1b2);--line:light-dark(#cdd7d5,#36464a);--book:light-dark(#e3f0ea,#1c2d2a);--deep:light-dark(#14543f,#8fd3b6);--up:light-dark(#b8231f,#ff8f87);--down:light-dark(#0f6b3f,#74d39f)}
+CSS=''':root{color-scheme:light;--bg:#fff;--ink:#1b2528;--mut:#566469;--line:#cdd7d5;--book:#e3f0ea;--deep:#14543f;--up:#b8231f;--down:#0f6b3f}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .in{max-width:1000px;margin:auto;padding-inline:max(18px,4vw)}a{color:var(--deep)}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.25;font-weight:800;text-wrap:balance}h2{font-size:22px;line-height:1.4;margin:36px 0 8px}
 header{border-bottom:1px solid var(--line)}header .in{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:6px}header a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}header .b{font-weight:800;color:var(--deep);margin-right:auto}header [aria-current]{box-shadow:inset 0 -3px var(--deep)}
@@ -100,4 +100,4 @@ page('about','關於與資料來源｜算清楚財經工具','算清楚財經工
 <h2>資料來源</h2><p>當沖證交稅 0.15% 實施到 2027 年底：<a href="https://www.ctee.com.tw/news/20250101700052-430104">工商時報報導</a>。稅率和費率可能會改，最後檢查日期：2026 年 12 月 23 日。</p><p>加班費倍率和工時上限：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條。最後檢查日期：2026 年 12 月 24 日。</p>''')
 (O/'style.css').write_text(CSS,encoding='utf-8');(O/'common.js').write_text(JS,encoding='utf-8')
 (O/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {U}sitemap.xml\n')
-(O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{x}</loc></url>' for x in ['']+[s+'.html' for s,_ in NAV]+['about.html','order-merge/','reel/','reel/exist-27-22.html'])+'</urlset>\n')
+(O/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{x}</loc></url>' for x in ['']+[s+'.html' for s,_ in NAV]+['about.html','order-merge/','fishing/','fishing/exist-27-22.html'])+'</urlset>\n')
