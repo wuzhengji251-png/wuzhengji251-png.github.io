@@ -2,8 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>史上最不真實釣魚遊戲</title>
-<meta name="description" content="AI 做的釣魚小遊戲。老闆玩完的評語是：沒有拉扯的感覺。免費，手機打開就能玩。">
-<meta name="claude:search" content="釣魚搏魚小遊戲。拋竿、等魚咬、揚竿，再用一顆按鈕按住收線、放開讓魚跑，控制釣線張力，把魚拉上岸。畫面是白天的海邊堤防，釣竿會隨拉力彎曲。Fishing fight game, line tension, one-button mobile game.">
+<meta name="description" content="AI 做的釣魚小遊戲。會釣到冷氣、馬桶和睡過頭的魚，魚還會嗆你。免費，手機打開就能玩。">
+<meta name="claude:search" content="搞笑釣魚小遊戲，會釣到拖鞋、冷氣等怪東西，魚會嗆玩家。拋竿、等魚咬、揚竿，再用一顆按鈕按住收線、放開讓魚跑，控制釣線張力，把魚拉上岸。畫面是白天的海邊堤防，釣竿會隨拉力彎曲。Fishing fight game, line tension, one-button mobile game.">
 <style>
 :root{color-scheme:light;--ink:#0c2f3d;--paper:#fffdf4;--red:#e2361f;--sea:#0f8f9c}
 *{box-sizing:border-box;min-width:0}
@@ -14,15 +14,15 @@ main{height:100%;max-width:760px;margin:auto;display:flex;flex-direction:column;
 #stage{flex:1;position:relative;min-height:0;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 header{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-h1{margin:0;font-size:26px;line-height:1.05;font-weight:900}
-#best{margin:6px 0 0;font-size:14px}
-#snd{pointer-events:auto;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px}
+h1{margin:0;font-size:22px;line-height:1.05;font-weight:900}
+#best{margin:6px 0 0;font-size:13px;line-height:1.4;white-space:pre-line}
+#snd{pointer-events:auto;flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px}
 #msg{position:absolute;left:16px;right:16px;bottom:22px;margin:0;color:#fffdf4;text-align:center;font-size:30px;font-weight:900;line-height:1.15;pointer-events:none}
 #msg.hot{color:#ffe04a}
 #card{position:absolute;left:16px;right:16px;bottom:14px;margin:auto;max-width:420px;background:var(--paper);border-radius:14px;padding:16px 18px;text-align:center}
 #card[hidden]{display:none}
-#card b{display:block;font-size:30px;line-height:1.15;font-weight:900}
-#card p{margin:6px 0 0}
+#card b{display:block;font-size:26px;line-height:1.15;font-weight:900}
+#card p{margin:6px 0 0;white-space:pre-line}
 #panel{background:var(--paper);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .row{display:flex;justify-content:space-between;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 #bar{position:relative;height:20px;margin:6px 0 14px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#c9d6d6 0 10%,#7fcfb4 10% 72%,#ffc94d 72% 88%,var(--red) 88%)}
@@ -46,11 +46,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </div></main>
 <script>{
 const FISH=[
- {n:'竹筴魚',w:[.15,.45],p:.62,len:60,h:.3,top:'#5b8f8c',low:'#f1efdc',fin:'#d9b84a',odds:3},
- {n:'黑鯛',w:[.6,2.6],p:.8,len:78,h:.5,top:'#4b5560',low:'#c9d0d2',fin:'#39424b',odds:3},
- {n:'鬼頭刀',w:[4,12],p:.97,len:122,h:.33,top:'#1f9a6d',low:'#f5d63d',fin:'#1b5fa8',odds:2},
- {n:'紅甘',w:[5,20],p:1.05,len:122,h:.36,top:'#7d5a4c',low:'#eed9c4',fin:'#c98a2b',odds:2},
- {n:'牛港鰺',w:[8,35],p:1.15,len:136,h:.5,top:'#4d6675',low:'#dfe6e6',fin:'#2d3c46',odds:1}];
+ {n:'竹筴魚',q:'「我只是路過吃個宵夜。」',w:[.15,.45],p:.62,len:60,h:.3,top:'#5b8f8c',low:'#f1efdc',fin:'#d9b84a',odds:3},
+ {n:'黑鯛',q:'「你用什麼餌？難吃。」',w:[.6,2.6],p:.8,len:78,h:.5,top:'#4b5560',low:'#c9d0d2',fin:'#39424b',odds:3},
+ {n:'鬼頭刀',q:'「頭大不行嗎？」',w:[4,12],p:.97,len:122,h:.33,top:'#1f9a6d',low:'#f5d63d',fin:'#1b5fa8',odds:2},
+ {n:'紅甘',q:'「拍照可以，不要修圖。」',w:[5,20],p:1.05,len:122,h:.36,top:'#7d5a4c',low:'#eed9c4',fin:'#c98a2b',odds:2},
+ {n:'牛港鰺',q:'「我故意讓你的。」',w:[8,35],p:1.15,len:136,h:.5,top:'#4d6675',low:'#dfe6e6',fin:'#2d3c46',odds:1},
+ {n:'上班族魚',j:'office',q:'「拜託放我回去，明天還要開會。」',w:[.8,3],p:.85,len:100,h:.42,top:'#5a7488',low:'#dfe7ea',fin:'#3d5263',odds:2},
+ {n:'睡過頭的魚',j:'sleepy',q:'「幾點了……再五分鐘。」',w:[.5,2],p:.7,len:92,h:.45,top:'#8d7bb5',low:'#ece4f5',fin:'#6c5a96',odds:2},
+ {n:'一隻拖鞋',j:'slipper',q:'只有左腳。右腳要再釣一次。',w:[.2,.5],p:.66,len:70,h:.4,odds:2},
+ {n:'還在響的手機',j:'phone',q:'來電顯示：媽。未接 47 通。',w:[.18,.25],p:.75,len:64,h:.45,odds:2},
+ {n:'一台冷氣',j:'aircon',q:'還會冷。難怪這裡海水那麼涼。',w:[28,42],p:1.08,len:130,h:.42,odds:1.5},
+ {n:'馬桶',j:'toilet',q:'請不要問它是從哪裡來的。',w:[22,38],p:1.02,len:118,h:.52,odds:1.5},
+ {n:'別人的釣竿',j:'rod',q:'對岸有個阿伯一直在看你。',w:[.3,.9],p:.95,len:110,h:.28,odds:1.5}];
+const TALK=['就這？','你手在抖喔','我媽叫我回家了','你線是買最便宜的吧','我還沒出力欸','換個大人來','慢慢來，我不趕','你旁邊那個比較會釣','等等，我鞋帶掉了','再拉我要叫了喔','你餌過期了啦','欸你褲子拉鍊','我投降……騙你的'];
 /*SIM*/
 const R=(a,b)=>a+Math.random()*(b-a);
 function newFight(f){return{f,t:35,d:R(26,38),stam:1,surge:true,next:1.6,over:0,slack:0,time:0,max:0,end:''}}
@@ -69,9 +77,10 @@ function step(s,hold,dt){
 /*END*/
 const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),go=$('go'),msg=$('msg'),card=$('card');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,H=0,state='idle',hold=false,s=null,timer=0,last=0,T=0,caught=null,fx=.8,drops=[],best=null,ac=null,sound=true,tick=0;
+let W=0,H=0,state='idle',hold=false,s=null,timer=0,last=0,T=0,caught=null,fx=.8,drops=[],best=null,dex=[],talk='',tt=0,said=[],ac=null,sound=true,tick=0;
 try{best=JSON.parse(localStorage.getItem('fight-best'))}catch(e){}
-const showBest=()=>{if(best&&best.n)$('best').textContent=`最大：${best.n} ${best.w} 公斤`};showBest();
+try{const d=JSON.parse(localStorage.getItem('fight-dex'));if(Array.isArray(d))dex=d.filter(n=>FISH.some(f=>f.n===n))}catch(e){}
+const showBest=()=>{$('best').textContent=(best&&best.n?`最大：${best.n} ${best.w} 公斤\n`:'')+`釣過 ${dex.length} / ${FISH.length} 種`};showBest();
 const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 function beep(f,len,vol,type){if(!sound||!ac)return;const o=ac.createOscillator(),a=ac.createGain();o.type=type||'square';o.frequency.value=f;a.gain.setValueAtTime(vol,ac.currentTime);a.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+len);o.connect(a).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}
@@ -85,7 +94,7 @@ function press(){
  hold=true;go.classList.add('down');
  if(state==='idle'||state==='done'&&T>timer)cast();
  else if(state==='wait'){say('太早了，魚嚇跑了');timer=R(1.8,3.6)}
- else if(state==='bite'){state='fight';s=newFight(pick());btn('按住收線');buzz(80)}}
+ else if(state==='bite'){state='fight';s=newFight(pick());talk='';tt=1.2;said=[];btn('按住收線');buzz(80)}}
 function release(){hold=false;go.classList.remove('down')}
 go.addEventListener('pointerdown',e=>{e.preventDefault();go.focus();press()});
 $('stage').addEventListener('pointerdown',e=>{if(e.target.id!=='snd'&&state!=='done')press()});
@@ -96,11 +105,11 @@ addEventListener('keyup',release);
 $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='聲音：'+(sound?'開':'關')});
 function finish(){
  state='done';timer=T+.6;const f=s.f,w=+(R(...f.w)).toFixed(f.w[1]<1?2:1);let a,b;
- if(s.end==='win'){caught=f;a=`${f.n} ${w} 公斤`;b=`拉扯 ${Math.round(s.time)} 秒，拉力最高 ${Math.min(100,Math.round(s.max))}%`;
-  if(!best||w>best.w){best={n:f.n,w};b+='。新紀錄！';showBest();try{localStorage.setItem('fight-best',JSON.stringify(best))}catch(e){}}
+ if(s.end==='win'){caught=f;a=`${f.n} ${w} 公斤`;b=f.q;if(!dex.includes(f.n)){dex.push(f.n);b+='\n第一次釣到！';try{localStorage.setItem('fight-dex',JSON.stringify(dex))}catch(e){}}showBest();
+  if(!best||w>best.w){best={n:f.n,w};b+='\n最重紀錄！';showBest();try{localStorage.setItem('fight-best',JSON.stringify(best))}catch(e){}}
   say('');[523,659,784].forEach((q,i)=>setTimeout(()=>beep(q,.25,.07,'triangle'),i*110));buzz([60,50,120])}
  else{a={snap:'啪！斷線了',off:'線太鬆，脫鉤了',empty:'線被拉光了'}[s.end];
-  b=`跑掉的是${f.n}，但你可以跟朋友說有 ${Math.round(w*3+1)} 公斤`;say('');beep(s.end==='snap'?140:240,.3,.12,'sawtooth');buzz(200)}
+  b=f.j&&f.top===undefined?`跑掉的是${f.n}。……你確定你還想要嗎？`:`跑掉的是${f.n}，但你可以跟朋友說有 ${Math.round(w*3+1)} 公斤`;say('');beep(s.end==='snap'?140:240,.3,.12,'sawtooth');buzz(200)}
  card.replaceChildren(Object.assign(document.createElement('b'),{textContent:a}),Object.assign(document.createElement('p'),{textContent:b}));card.hidden=false;btn('再來一竿')}
 function fish(f,x,y,k,rot,shadow){
  const L=f.len*k,h=L*f.h/2;g.save();g.translate(x,y);g.rotate(rot);
@@ -116,8 +125,23 @@ function fish(f,x,y,k,rot,shadow){
   g.fillStyle='#fff';g.beginPath();g.arc(-L*.36,-h*.2,h*.17+1.5,0,7);g.fill();g.fillStyle='#0c2f3d';g.beginPath();g.arc(-L*.365,-h*.2,h*.1+1,0,7);g.fill();
   g.fillStyle=f.fin;g.beginPath();g.moveTo(-L*.16,h*.12);g.quadraticCurveTo(L*.04,h*.1,L*.06,h*.62);g.quadraticCurveTo(-L*.08,h*.6,-L*.16,h*.12);g.fill()}
  g.restore()}
+function junk(f,x,y,k){
+ const box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},oval=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()},line=(c,w,...p)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke()};
+ if(f.top)fish(f,x,y,k*1.25,-.04);
+ g.save();g.translate(x,y);g.scale(k,k);const I='#0c2f3d';
+ ({office(){g.fillStyle='#e2361f';g.beginPath();g.moveTo(-32,16);g.lineTo(-22,16);g.lineTo(-24,24);g.lineTo(-19,48);g.lineTo(-27,56);g.lineTo(-35,48);g.lineTo(-30,24);g.fill();box(22,22,40,28,4,'#7a4a2b');box(34,16,16,8,3,'#5b351d');box(38,33,8,6,2,'#ffc94d');line(I,2,[-52,-14],[-40,-10])},
+ sleepy(){g.fillStyle='#e2361f';g.beginPath();g.moveTo(-58,-16);g.quadraticCurveTo(-40,-66,4,-46);g.quadraticCurveTo(-22,-42,-20,-24);g.fill();oval(6,-44,8,8,'#fffdf4');line('#fffdf4',7,[-58,-15],[-20,-23]);box(-52,-13,18,12,4,'#8d7bb5');line(I,2.5,[-50,-5],[-37,-5]);g.fillStyle=I;g.font='900 20px sans-serif';g.fillText('Z',-76,-34);g.font='900 28px sans-serif';g.fillText('Z',-96,-56)},
+ slipper(){g.rotate(-.25);oval(0,8,66,25,'#08606a');oval(0,0,66,25,'#2f7fd0');oval(-2,-2,54,17,'#8cc3f2');g.fillStyle='#fffdf4';g.beginPath();g.moveTo(-46,-8);g.quadraticCurveTo(-24,-48,14,-14);g.lineTo(6,16);g.quadraticCurveTo(-22,-16,-46,8);g.fill();line('#2f7fd0',4,[-34,-14],[2,-4])},
+ phone(){g.rotate(-.12+Math.sin(T*40)*.03);box(-30,-56,60,108,10,I);box(-25,-48,50,90,5,'#eaf6f7');oval(0,-22,14,14,'#e9b48c');g.fillStyle=I;g.textAlign='center';g.font='900 22px sans-serif';g.fillText('媽',0,14);oval(-12,30,8,8,'#e2361f');oval(12,30,8,8,'#2aa866');line('#fffdf4',4,[-46,-34],[-54,-44]);line('#fffdf4',4,[46,-34],[54,-44]);line('#fffdf4',4,[-48,-12],[-60,-12]);line('#fffdf4',4,[48,-12],[60,-12])},
+ aircon(){box(-78,-34,156,62,9,'#d5dcdc');box(-78,-38,156,60,9,'#fffdf4');box(-66,4,132,10,4,'#5d7580');for(let i=0;i<3;i++)line('#d5dcdc',2,[-64,-26+i*8],[30,-26+i*8]);box(42,-28,26,14,3,I);g.fillStyle='#7ff0d0';g.font='900 11px sans-serif';g.textAlign='center';g.fillText('16°',55,-17);for(let i=-1;i<2;i++)line('#bfeef5',4,[i*36,30],[i*36-7,42],[i*36+2,54])},
+ toilet(){box(12,-62,46,62,7,'#dfe6e6');box(8,-68,54,12,5,'#fffdf4');box(48,-50,14,6,3,'#9fb0b5');g.fillStyle='#fffdf4';g.beginPath();g.moveTo(-58,-8);g.quadraticCurveTo(-50,34,-8,34);g.lineTo(-14,54);g.lineTo(46,54);g.lineTo(40,20);g.lineTo(56,-8);g.fill();oval(-6,-8,54,13,'#d5dcdc');oval(-6,-9,42,8,'#2bb5bd')},
+ rod(){g.rotate(-.35);line(I,5,[-84,0],[84,0]);line('#b98a55',11,[-84,0],[-44,0]);oval(-34,12,13,13,'#e2361f');oval(-34,12,5,5,'#fffdf4');line(I,3,[-34,12],[-20,22]);for(const q of[0,34,64]){g.strokeStyle='#9fb0b5';g.lineWidth=2.5;g.beginPath();g.arc(q,6,5,0,7);g.stroke()}}})[f.j]();
+ g.restore()}
+function bubble(t,x,y){g.font='900 17px "Noto Sans TC","PingFang TC",sans-serif';const w=g.measureText(t).width+26;x=Math.max(W*.3+w/2,Math.min(W-10-w/2,x));
+ g.fillStyle='#fffdf4';g.beginPath();g.roundRect(x-w/2,y-18,w,36,14);g.fill();g.beginPath();g.moveTo(x-8,y+16);g.lineTo(x+2,y+30);g.lineTo(x+10,y+16);g.fill();
+ g.fillStyle='#0c2f3d';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+1);g.textAlign='start';g.textBaseline='alphabetic'}
 function draw(){
- const sea=H*.5,k=Math.min(1.25,W/420),ten=state==='fight'?s.t:state==='bite'?22:0;
+ const sea=H*.55,k=Math.min(1.25,W/420),ten=state==='fight'?s.t:state==='bite'?22:0;
  let q=g.createLinearGradient(0,0,0,sea);q.addColorStop(0,'#8fdcf0');q.addColorStop(1,'#fdf3cf');g.fillStyle=q;g.fillRect(0,0,W,sea);
  g.fillStyle='#fff8d8';g.beginPath();g.arc(W*.78,sea*.74,34*k,0,7);g.fill();
  g.fillStyle='#a9d9da';g.beginPath();g.moveTo(W*.3,sea);g.quadraticCurveTo(W*.5,sea-52*k,W*.68,sea-20*k);g.quadraticCurveTo(W*.85,sea-46*k,W,sea-14*k);g.lineTo(W,sea);g.fill();
@@ -149,8 +173,9 @@ function draw(){
   g.save();g.translate(x,y);if(s.surge)g.scale(-1,1);fish(s.f,0,0,kk,s.surge?-.2:.12,'rgba(6,58,70,.72)');g.restore();
   const mxh=x+(s.surge?.5:-.5)*s.f.len*kk;g.strokeStyle=s.t>88?'#e2361f':'#fffdf4';g.lineWidth=s.t>88?2.5:1.7;const sag=Math.max(0,30-s.t)*1.6;
   g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo((tx+mxh)/2,(ty+y)/2+sag,mxh,y);g.stroke();
+  if(talk)bubble(talk,x,y-s.f.len*s.f.h*kk*.5-46);
   if(s.surge&&!calm&&drops.length<40)drops.push({x:tx+(mxh-tx)*(sea-ty)/(y-ty||1),y:sea,vx:R(-50,50),vy:R(-140,-50)})}
- if(caught)fish(caught,W*.6,sea-14*k,k*1.45,-.08);
+ if(caught&&caught.j)junk(caught,W*.62,sea-34*k,k*.95);else if(caught)fish(caught,W*.6,sea-14*k,k*1.45,-.08);
  g.fillStyle='#fff';drops=drops.filter(p=>p.y<=sea+2);for(const p of drops){g.beginPath();g.arc(p.x,p.y,2.4,0,7);g.fill()}}
 function loop(now){
  const dt=Math.min(.05,(now-last)/1000||0);last=now;T+=dt;
@@ -158,6 +183,7 @@ function loop(now){
  if(state==='wait'){timer-=dt;if(timer<1)say('等魚來咬…');if(timer<=0){state='bite';timer=1.5;say('咬了！快揚竿',1);btn('揚竿！');beep(880,.18,.1);buzz([60,40,60])}}
  else if(state==='bite'){timer-=dt;if(timer<=0){say('慢了一步，再等等');state='wait';timer=R(1.6,3.2);btn('等一下…',1)}}
  else if(state==='fight'){step(s,hold,dt);
+  tt-=dt;if(tt<=0){if(talk){talk='';tt=R(.7,1.5)}else{const o=TALK.filter(q=>!said.includes(q));talk=o[Math.floor(Math.random()*o.length)]||'……';said.push(talk);tt=2.1}}
   if(s.t>88)say('快斷了，放開！',1);else if(s.surge)say('衝了！放開讓牠跑',1);else if(s.slack>.4)say('線太鬆，快收！',1);else if(s.next<.4)say('小心…');else say('牠累了，按住收線');
   tick-=dt;if(tick<=0){if(s.surge&&!hold){beep(1500,.025,.06);tick=.045}else if(hold){beep(420,.02,.03);tick=s.surge?.25:.11}}
   if(s.t>88)buzz(25);if(s.end)finish()}
