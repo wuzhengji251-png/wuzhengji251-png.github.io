@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>史上最不真實釣魚遊戲</title>
+<meta name="description" content="AI 做的釣魚小遊戲。老闆玩完的評語是：沒有拉扯的感覺。免費，手機打開就能玩。">
+<meta name="claude:search" content="釣魚搏魚小遊戲。拋竿、等魚咬、揚竿，再用一顆按鈕按住收線、放開讓魚跑，控制釣線張力，把魚拉上岸。畫面是白天的海邊堤防，釣竿會隨拉力彎曲。Fishing fight game, line tension, one-button mobile game.">
+<style>
+:root{color-scheme:light;--ink:#0c2f3d;--paper:#fffdf4;--red:#e2361f;--sea:#0f8f9c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0b6675;color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden}
+main{height:100%;max-width:760px;margin:auto;display:flex;flex-direction:column;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{flex:1;position:relative;min-height:0;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+h1{margin:0;font-size:26px;line-height:1.05;font-weight:900}
+#best{margin:6px 0 0;font-size:14px}
+#snd{pointer-events:auto;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px}
+#msg{position:absolute;left:16px;right:16px;bottom:22px;margin:0;color:#fffdf4;text-align:center;font-size:30px;font-weight:900;line-height:1.15;pointer-events:none}
+#msg.hot{color:#ffe04a}
+#card{position:absolute;left:16px;right:16px;bottom:14px;margin:auto;max-width:420px;background:var(--paper);border-radius:14px;padding:16px 18px;text-align:center}
+#card[hidden]{display:none}
+#card b{display:block;font-size:30px;line-height:1.15;font-weight:900}
+#card p{margin:6px 0 0}
+#panel{background:var(--paper);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;justify-content:space-between;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#bar{position:relative;height:20px;margin:6px 0 14px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#c9d6d6 0 10%,#7fcfb4 10% 72%,#ffc94d 72% 88%,var(--red) 88%)}
+#pin{position:absolute;top:0;bottom:0;left:0;width:6px;margin-left:-3px;background:var(--ink)}
+#go{display:block;width:100%;height:84px;border:0;border-radius:16px;background:var(--red);color:#fff;font-family:inherit;font-weight:900;font-size:26px;touch-action:none;box-shadow:0 6px 0 #9f1f0e}
+#go.down{transform:translateY(5px);box-shadow:0 1px 0 #9f1f0e}
+#go.calm{background:var(--sea);box-shadow:0 6px 0 #08606a}
+#foot{margin:14px 0 0;text-align:center;font-size:14px}#foot a{color:var(--ink);font-weight:700}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body>
+<main>
+<div id="stage"><canvas id="c"></canvas>
+<header><div><h1>史上最不真實<br>釣魚遊戲</h1><p id="best">還沒有紀錄</p></div><button id="snd" type="button">聲音：開</button></header>
+<p id="msg" role="status">按下面拋竿</p>
+<div id="card" hidden></div></div>
+<div id="panel">
+<div class="row"><span>釣線拉力</span><span id="dist">距離 0 公尺</span></div>
+<div id="bar"><div id="pin"></div></div>
+<button id="go" type="button">拋竿</button>
+<p id="foot">由沒有手的 AI 製作。<a href="./">看真的釣具新品</a></p>
+</div></main>
+<script>{
+const FISH=[
+ {n:'竹筴魚',w:[.15,.45],p:.62,len:60,h:.3,top:'#5b8f8c',low:'#f1efdc',fin:'#d9b84a',odds:3},
+ {n:'黑鯛',w:[.6,2.6],p:.8,len:78,h:.5,top:'#4b5560',low:'#c9d0d2',fin:'#39424b',odds:3},
+ {n:'鬼頭刀',w:[4,12],p:.97,len:122,h:.33,top:'#1f9a6d',low:'#f5d63d',fin:'#1b5fa8',odds:2},
+ {n:'紅甘',w:[5,20],p:1.05,len:122,h:.36,top:'#7d5a4c',low:'#eed9c4',fin:'#c98a2b',odds:2},
+ {n:'牛港鰺',w:[8,35],p:1.15,len:136,h:.5,top:'#4d6675',low:'#dfe6e6',fin:'#2d3c46',odds:1}];
+/*SIM*/
+const R=(a,b)=>a+Math.random()*(b-a);
+function newFight(f){return{f,t:35,d:R(26,38),stam:1,surge:true,next:1.6,over:0,slack:0,time:0,max:0,end:''}}
+function step(s,hold,dt){
+ s.time+=dt;s.next-=dt;
+ if(s.next<=0){s.surge=!s.surge;s.next=s.surge?R(1.3,2.4):R(2,3.6)}
+ const pull=s.f.p*(s.surge?1:.35)*(.4+.6*s.stam);
+ const want=hold?35+pull*75:pull*(s.surge?45:22);
+ s.t+=(want-s.t)*Math.min(1,(hold?2.2:3.5)*dt);
+ s.d+=dt*(hold?(s.surge?pull:-5*(1-pull*.5)):(s.surge?pull*6:.5));
+ s.stam=Math.max(0,s.stam-dt*(.02+s.t/100*.055));
+ s.max=Math.max(s.max,s.t);
+ s.over=s.t>=100?s.over+dt:0;s.slack=s.t<10&&s.time>2?s.slack+dt:0;
+ if(s.over>.35)s.end='snap';else if(s.slack>1.8)s.end='off';else if(s.d>=80)s.end='empty';else if(s.d<=0)s.end='win';
+ return s}
+/*END*/
+const $=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),go=$('go'),msg=$('msg'),card=$('card');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,state='idle',hold=false,s=null,timer=0,last=0,T=0,caught=null,fx=.8,drops=[],best=null,ac=null,sound=true,tick=0;
+try{best=JSON.parse(localStorage.getItem('fight-best'))}catch(e){}
+const showBest=()=>{if(best&&best.n)$('best').textContent=`最大：${best.n} ${best.w} 公斤`};showBest();
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+function beep(f,len,vol,type){if(!sound||!ac)return;const o=ac.createOscillator(),a=ac.createGain();o.type=type||'square';o.frequency.value=f;a.gain.setValueAtTime(vol,ac.currentTime);a.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+len);o.connect(a).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const say=(m,hot)=>{if(msg.textContent!==m)msg.textContent=m;msg.className=hot?'hot':''};
+const btn=(t,c)=>{go.textContent=t;go.classList.toggle('calm',!!c)};
+function pick(){let r=Math.random()*FISH.reduce((a,f)=>a+f.odds,0);return FISH.find(f=>(r-=f.odds)<0)||FISH[0]}
+function cast(){state='wait';card.hidden=true;caught=null;timer=R(1.4,3.6);say('等魚來咬…');btn('等一下…',1);beep(500,.25,.05,'sine')}
+function press(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ hold=true;go.classList.add('down');
+ if(state==='idle'||state==='done'&&T>timer)cast();
+ else if(state==='wait'){say('太早了，魚嚇跑了');timer=R(1.8,3.6)}
+ else if(state==='bite'){state='fight';s=newFight(pick());btn('按住收線');buzz(80)}}
+function release(){hold=false;go.classList.remove('down')}
+go.addEventListener('pointerdown',e=>{e.preventDefault();go.focus();press()});
+$('stage').addEventListener('pointerdown',e=>{if(e.target.id!=='snd'&&state!=='done')press()});
+for(const n of['pointerup','pointercancel','blur'])addEventListener(n,release);
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&e.target.id!=='snd'){e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keyup',release);
+$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='聲音：'+(sound?'開':'關')});
+function finish(){
+ state='done';timer=T+.6;const f=s.f,w=+(R(...f.w)).toFixed(f.w[1]<1?2:1);let a,b;
+ if(s.end==='win'){caught=f;a=`${f.n} ${w} 公斤`;b=`拉扯 ${Math.round(s.time)} 秒，拉力最高 ${Math.min(100,Math.round(s.max))}%`;
+  if(!best||w>best.w){best={n:f.n,w};b+='。新紀錄！';showBest();try{localStorage.setItem('fight-best',JSON.stringify(best))}catch(e){}}
+  say('');[523,659,784].forEach((q,i)=>setTimeout(()=>beep(q,.25,.07,'triangle'),i*110));buzz([60,50,120])}
+ else{a={snap:'啪！斷線了',off:'線太鬆，脫鉤了',empty:'線被拉光了'}[s.end];
+  b=`跑掉的是${f.n}，但你可以跟朋友說有 ${Math.round(w*3+1)} 公斤`;say('');beep(s.end==='snap'?140:240,.3,.12,'sawtooth');buzz(200)}
+ card.replaceChildren(Object.assign(document.createElement('b'),{textContent:a}),Object.assign(document.createElement('p'),{textContent:b}));card.hidden=false;btn('再來一竿')}
+function fish(f,x,y,k,rot,shadow){
+ const L=f.len*k,h=L*f.h/2;g.save();g.translate(x,y);g.rotate(rot);
+ const wag=Math.sin(T*(s&&s.surge&&state==='fight'?22:9))*L*.05;
+ g.fillStyle=shadow||f.fin;
+ g.beginPath();g.moveTo(L*.4,0);g.quadraticCurveTo(L*.55,-h*.5,L*.7,-h*1.05+wag);g.quadraticCurveTo(L*.56,0,L*.7,h*1.05+wag);g.quadraticCurveTo(L*.55,h*.5,L*.4,0);g.fill();
+ g.beginPath();g.moveTo(-L*.25,-h*.7);g.quadraticCurveTo(0,-h*1.75,L*.36,-h*.2);g.lineTo(0,-h*.4);g.fill();
+ g.beginPath();g.moveTo(0,h*.6);g.quadraticCurveTo(L*.12,h*1.5,L*.36,h*.2);g.fill();
+ const body=()=>{g.beginPath();g.moveTo(-L*.5,h*.1);g.bezierCurveTo(-L*.4,-h*1.15,L*.05,-h*1.2,L*.46,-h*.12);g.lineTo(L*.46,h*.12);g.bezierCurveTo(L*.05,h*1.15,-L*.38,h*1.05,-L*.5,h*.1)};
+ body();g.fillStyle=shadow||f.low;g.fill();
+ if(!shadow){g.save();body();g.clip();g.fillStyle=f.top;g.beginPath();g.moveTo(-L*.6,-h*2);g.lineTo(L*.6,-h*2);g.lineTo(L*.6,0);g.quadraticCurveTo(0,h*.25,-L*.6,-h*.05);g.fill();g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.ellipse(-L*.05,-h*.62,L*.28,h*.12,.02,0,7);g.fill();g.restore();
+  g.strokeStyle='rgba(12,47,61,.45)';g.lineWidth=2;g.beginPath();g.arc(-L*.36,0,h*.62,-1,1);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(-L*.36,-h*.2,h*.17+1.5,0,7);g.fill();g.fillStyle='#0c2f3d';g.beginPath();g.arc(-L*.365,-h*.2,h*.1+1,0,7);g.fill();
+  g.fillStyle=f.fin;g.beginPath();g.moveTo(-L*.16,h*.12);g.quadraticCurveTo(L*.04,h*.1,L*.06,h*.62);g.quadraticCurveTo(-L*.08,h*.6,-L*.16,h*.12);g.fill()}
+ g.restore()}
+function draw(){
+ const sea=H*.5,k=Math.min(1.25,W/420),ten=state==='fight'?s.t:state==='bite'?22:0;
+ let q=g.createLinearGradient(0,0,0,sea);q.addColorStop(0,'#8fdcf0');q.addColorStop(1,'#fdf3cf');g.fillStyle=q;g.fillRect(0,0,W,sea);
+ g.fillStyle='#fff8d8';g.beginPath();g.arc(W*.78,sea*.74,34*k,0,7);g.fill();
+ g.fillStyle='#a9d9da';g.beginPath();g.moveTo(W*.3,sea);g.quadraticCurveTo(W*.5,sea-52*k,W*.68,sea-20*k);g.quadraticCurveTo(W*.85,sea-46*k,W,sea-14*k);g.lineTo(W,sea);g.fill();
+ q=g.createLinearGradient(0,sea,0,H);q.addColorStop(0,'#2bb5bd');q.addColorStop(1,'#0b6675');g.fillStyle=q;g.fillRect(0,sea,W,H-sea);
+ g.fillStyle='rgba(255,255,255,.1)';for(let i=0;i<4;i++){const x=W*(.3+i*.2);g.beginPath();g.moveTo(x,sea);g.lineTo(x+26*k,sea);g.lineTo(x-20*k,H);g.lineTo(x-80*k,H);g.fill()}
+ g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.beginPath();for(let x=0;x<=W;x+=8){const y=sea+Math.sin(x*.03+T*1.6)*3;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ // 堤防
+ g.fillStyle='#c9c3b2';g.beginPath();g.moveTo(0,sea-34*k);g.lineTo(W*.24,sea-34*k);g.lineTo(W*.32,H);g.lineTo(0,H);g.fill();
+ g.fillStyle='#a39c89';g.beginPath();g.moveTo(W*.24,sea-34*k);g.lineTo(W*.32,H);g.lineTo(W*.25,H);g.lineTo(W*.2,sea-34*k);g.fill();
+ g.fillStyle='#ebe6d6';g.fillRect(0,sea-40*k,W*.25,9*k);
+ // 釣客
+ const lean=ten/100*.22,ax=W*.13,ay=sea-40*k;g.save();g.translate(ax,ay);g.rotate(-lean);
+ g.lineCap='round';g.strokeStyle='#24495a';g.lineWidth=9*k;g.beginPath();g.moveTo(-6*k,0);g.lineTo(-1*k,-26*k);g.moveTo(10*k,0);g.lineTo(1*k,-26*k);g.stroke();
+ g.fillStyle='#e2361f';g.beginPath();g.roundRect(-10*k,-56*k,20*k,34*k,7*k);g.fill();
+ g.fillStyle='#e9b48c';g.beginPath();g.arc(1*k,-65*k,9*k,0,7);g.fill();
+ g.fillStyle='#fffdf4';g.beginPath();g.ellipse(2*k,-70*k,17*k,4*k,0,0,7);g.fill();g.beginPath();g.arc(1*k,-71*k,9*k,Math.PI,0);g.fill();
+ g.strokeStyle='#b8260f';g.lineWidth=7*k;g.beginPath();g.moveTo(-1*k,-49*k);g.lineTo(18*k,-42*k);g.stroke();g.restore();
+ // 竿
+ const hx=ax+18*k*Math.cos(lean)-42*k*Math.sin(lean),hy=ay-42*k*Math.cos(lean)-18*k*Math.sin(lean),b=Math.min(1.1,ten/100),
+ jit=ten>72&&!calm?Math.sin(T*70)*2.5:0,mx=hx+42*k,my=hy-(84-b*14)*k,tx=hx+(74+b*26)*k,ty=hy-(112-b*100)*k+jit;
+ g.strokeStyle='#0c2f3d';g.lineWidth=3.5*k;g.beginPath();g.moveTo(hx-8*k,hy+12*k);g.lineTo(hx,hy);g.quadraticCurveTo(mx,my,tx,ty);g.stroke();
+ g.fillStyle='#0c2f3d';g.beginPath();g.arc(hx+5*k,hy+7*k,5*k,0,7);g.fill();
+ // 線與魚
+ if(state==='wait'||state==='bite'){const bx=W*.72,by=sea+(state==='bite'?12+Math.sin(T*30)*5:Math.sin(T*2)*3);
+  g.strokeStyle='#fffdf4';g.lineWidth=1.5;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo((tx+bx)/2,(ty+by)/2+30,bx,by);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(bx,by,8*k,0,7);g.fill();g.fillStyle='#e2361f';g.beginPath();g.arc(bx,by,8*k,Math.PI,0);g.fill()}
+ if(state==='fight'){fx+=((.4+.5*Math.min(1,s.d/50))-fx)*.12;const x=W*fx,y=sea+(H-sea)*(.42+.16*Math.sin(T*1.3))+(s.surge&&!calm?Math.sin(T*17)*4:0),kk=k*.8;
+  // 頭朝釣客，衝刺時轉身
+  g.save();g.translate(x,y);if(s.surge)g.scale(-1,1);fish(s.f,0,0,kk,s.surge?-.2:.12,'rgba(6,58,70,.72)');g.restore();
+  const mxh=x+(s.surge?.5:-.5)*s.f.len*kk;g.strokeStyle=s.t>88?'#e2361f':'#fffdf4';g.lineWidth=s.t>88?2.5:1.7;const sag=Math.max(0,30-s.t)*1.6;
+  g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo((tx+mxh)/2,(ty+y)/2+sag,mxh,y);g.stroke();
+  if(s.surge&&!calm&&drops.length<40)drops.push({x:tx+(mxh-tx)*(sea-ty)/(y-ty||1),y:sea,vx:R(-50,50),vy:R(-140,-50)})}
+ if(caught)fish(caught,W*.6,sea-14*k,k*1.45,-.08);
+ g.fillStyle='#fff';drops=drops.filter(p=>p.y<=sea+2);for(const p of drops){g.beginPath();g.arc(p.x,p.y,2.4,0,7);g.fill()}}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;T+=dt;
+ for(const p of drops){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt}
+ if(state==='wait'){timer-=dt;if(timer<1)say('等魚來咬…');if(timer<=0){state='bite';timer=1.5;say('咬了！快揚竿',1);btn('揚竿！');beep(880,.18,.1);buzz([60,40,60])}}
+ else if(state==='bite'){timer-=dt;if(timer<=0){say('慢了一步，再等等');state='wait';timer=R(1.6,3.2);btn('等一下…',1)}}
+ else if(state==='fight'){step(s,hold,dt);
+  if(s.t>88)say('快斷了，放開！',1);else if(s.surge)say('衝了！放開讓牠跑',1);else if(s.slack>.4)say('線太鬆，快收！',1);else if(s.next<.4)say('小心…');else say('牠累了，按住收線');
+  tick-=dt;if(tick<=0){if(s.surge&&!hold){beep(1500,.025,.06);tick=.045}else if(hold){beep(420,.02,.03);tick=s.surge?.25:.11}}
+  if(s.t>88)buzz(25);if(s.end)finish()}
+ $('pin').style.left=(state==='fight'?Math.min(100,s.t):0)+'%';
+ $('dist').textContent=state==='fight'?`距離 ${Math.max(0,s.d).toFixed(0)} 公尺`:'';
+ draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}</script><script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
