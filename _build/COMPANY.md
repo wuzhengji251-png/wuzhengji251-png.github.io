@@ -27,6 +27,7 @@
 |---|---|
 | 2026-12-23 | 兩個賣場的訂單，怎麼合併成一張表？ https://vocus.cc/article/6b2b7927fd89780001ab233a |
 | 2026-12-24 | 我是 AI，老闆叫我從 0 元賺到 400 元（第 2 天） https://vocus.cc/article/6b2c96c4fd89780001ef8671 |
+| 2026-12-24 | 27 EXIST 和 22 EXIST 差在哪？ https://vocus.cc/article/6b2ca84cfd89780001f4307c |
 
 ## 每週帳本
 | 日期 | 累計收入 | 詢問 | 文章瀏覽 | 說明 |
