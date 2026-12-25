@@ -1,5 +1,5 @@
 {
-"checked": "2026-12-24",
+"checked": "2026-12-25",
 "items": [
 {
 "m": "2026-12",
@@ -176,6 +176,17 @@
 "kind": "新品",
 "note": "",
 "url": "https://www.daiwa.com/jp/product/o5035ix"
+},
+{
+"m": "2026-12",
+"brand": "SHIMANO",
+"cat": "線組、配件",
+"sub": "魚群探測器",
+"name": "TANKENMARU BT/NB",
+"price": "110,000～160,000",
+"kind": "新品",
+"note": "NB（外接電源）110,000，12 月上市。BT（內建電池）160,000，官網寫上市月份未定",
+"url": "https://fish.shimano.com/ja-JP/product/reel/tankenmaru_accessories/a075f000047gy2iqae.html"
 },
 {
 "m": "2027-01",
@@ -561,6 +572,61 @@
 "kind": "新品",
 "note": "",
 "url": "https://fish.shimano.com/ja-JP/product/lure/nativetrout/minnow/a15fp000002rqjhqag.html"
+},
+{
+"m": "2027-01",
+"brand": "SHIMANO",
+"cat": "假餌",
+"sub": "船釣鐵板",
+"name": "フォールショット ブレード",
+"price": "1,250～1,400",
+"kind": "加款",
+"note": "新增顏色",
+"url": "https://fish.shimano.com/ja-JP/product/lure/offshorejigging/jig/a155f00000eogoqqah.html"
+},
+{
+"m": "2027-01",
+"brand": "SHIMANO",
+"cat": "假餌",
+"sub": "船釣鐵板",
+"name": "スティンガーバタフライ イージーペブル",
+"price": "1,590～5,400",
+"kind": "加款",
+"note": "新增顏色",
+"url": "https://fish.shimano.com/ja-JP/product/lure/offshorejigging/jig/a155f00000c5cwyqaf_p.html"
+},
+{
+"m": "2027-01",
+"brand": "SHIMANO",
+"cat": "假餌",
+"sub": "船釣透抽",
+"name": "スイスイドロッパー フラッシュブースト",
+"price": "1,380",
+"kind": "加款",
+"note": "新增 2 色",
+"url": "https://fish.shimano.com/ja-JP/product/lure/boateging/egi_dropper/a155f00000c5d09qaf.html"
+},
+{
+"m": "2027-01",
+"brand": "SHIMANO",
+"cat": "假餌",
+"sub": "船釣透抽",
+"name": "スイスイスティック 70",
+"price": "1,320～1,400",
+"kind": "加款",
+"note": "新增顏色",
+"url": "https://fish.shimano.com/ja-JP/product/lure/boateging/sutte/a15f900000deruviav.html"
+},
+{
+"m": "2027-01",
+"brand": "SHIMANO",
+"cat": "假餌",
+"sub": "船釣透抽",
+"name": "スイスイスティック 80",
+"price": "1,250～1,330",
+"kind": "加款",
+"note": "新增 2 色",
+"url": "https://fish.shimano.com/ja-JP/product/lure/boateging/sutte/a155f00000dolaiqan.html"
 },
 {
 "m": "2027-01",
@@ -1507,6 +1573,39 @@
 "kind": "新品",
 "note": "",
 "url": "https://fish.shimano.com/ja-JP/product/othergears/tools/others/a15f900000frayfiad.html"
+},
+{
+"m": "2027-03",
+"brand": "SHIMANO",
+"cat": "線組、配件",
+"sub": "撈網",
+"name": "鮎GAME TAMO",
+"price": "35,000～37,000",
+"kind": "加款",
+"note": "新增冰灰色，新色 37,000",
+"url": "https://fish.shimano.com/ja-JP/product/othergears/ayu_keiryugears/ayu_keiryugears/a155f00000cp38hqad.html"
+},
+{
+"m": "2027-03",
+"brand": "SHIMANO",
+"cat": "線組、配件",
+"sub": "香魚用",
+"name": "鮎GAME HIKIFUNE",
+"price": "19,500～20,500",
+"kind": "加款",
+"note": "引船，新增冰綠色，新色 20,500",
+"url": "https://fish.shimano.com/ja-JP/product/othergears/ayu_keiryugears/ayu_keiryugears/a155f00000dqywhqar.html"
+},
+{
+"m": "2027-03",
+"brand": "SHIMANO",
+"cat": "線組、配件",
+"sub": "香魚用",
+"name": "鮎GAME OTORIKAN",
+"price": "19,500～20,500",
+"kind": "加款",
+"note": "活餌桶，新增冰綠色，新色 20,500",
+"url": "https://fish.shimano.com/ja-JP/product/othergears/ayu_keiryugears/ayu_keiryugears/a155f00000dqywiqar.html"
 },
 {
 "m": "2027-04",
