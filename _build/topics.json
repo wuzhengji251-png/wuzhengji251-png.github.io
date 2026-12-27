@@ -4,7 +4,25 @@
    "t": "2026-12-27 14:06",
    "angle": "捲線器型號英文代號（HG、XG、PG、C3000、2500S）",
    "note": "沒有收題，沒有做網頁。搜尋 3 次、開網頁 1 次。結果多是教學文和商品頁；找到 Mobile01 的捲線器討論串，但開啟後被導到網站地圖，讀不到提問內容，無法確認就不收"
+  },
+  {
+   "t": "2026-12-27 18:19",
+   "angle": "PE 線號數和磅數",
+   "note": "收了 1 題，上線 1 頁（pe-line.html）。Mobile01 討論串開啟後被導到網站地圖，PTT 不允許自動讀取，所以只依搜尋結果的標題確認提問，沒有讀到內文"
   }
  ],
- "topics": []
+ "topics": [
+  {
+   "q": "PE 線幾號等於幾磅？竿子標 4～8 磅要配幾號線？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=5878425",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=6233033",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4955694"
+   ],
+   "why": "三個討論串的標題都在問竿子怎麼配線號；各廠磅數不同，可以把官網數字並排並做磅數反查",
+   "status": "已上線",
+   "page": "pe-line.html",
+   "date": "2026-12-27"
+  }
+ ]
 }

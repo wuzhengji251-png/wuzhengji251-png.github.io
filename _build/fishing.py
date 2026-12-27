@@ -38,7 +38,7 @@ footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr 1fr}.f2 input{grid-column:1/-1}header .b{width:100%}.g{grid-template-columns:minmax(0,1fr)}}'''
 WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q75 4 150 24T300 24T450 24T600 24T750 24T900 24T1050 24T1200 24V46H0Z" fill="#fff"/></svg>'
 def page(f,title,desc,hero,body,js=''):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22')]);url=U+('' if f=='index.html' else f)
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅')]);url=U+('' if f=='index.html' else f)
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
@@ -54,7 +54,7 @@ chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button 
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
 f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
-<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div></main>''',
+<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
 # EXIST 比較
 N={r[0]:r for r in D['exist27']};assert len(N)==24
@@ -73,6 +73,28 @@ f'''<main class="in txt"><h2>先看重點</h2><ul><li><b>2000、2500S 型號：<
 <h2>要不要換？</h2><ul><li><b>用 22 的 2000 或 2500S：</b>規格差不多，光看數字沒有非換不可的理由。手感有沒有差，要到店裡轉轉看才知道。</li><li><b>常用 LT4000-XH：</b>煞車力多 2 kg、重 5 g，線容量沒變。</li><li><b>常用 5000：</b>煞車力和線容量都增加，但重了 20 g。</li><li><b>還沒買過 EXIST：</b>先比較 22 的實際售價，再決定要不要等新款。</li></ul>
 <h2>27 EXIST 全部 24 款</h2><div class="sc"><table><thead><tr><th>型號</th><th>自重</th><th>每圈收線</th><th>齒輪比</th><th>最大煞車力</th><th>PE 線容量</th><th>未稅定價（日圓）</th><th>日本上市</th></tr></thead><tbody>{full}</tbody></table></div>
 <p style="margin-top:18px">來源：27 EXIST 的資料來自 <a href="https://www.daiwa.com/jp/product/qljshsl" rel="noopener">DAIWA 官網</a>。22 EXIST 的官網規格頁已經換成新款，數字用<a href="https://cybangler.com/22-exist-lt-pc-guide/" rel="noopener">日本釣魚網站</a>和<a href="https://jdmtackleheaven.com/collections/daiwa-22-exist" rel="noopener">釣具店</a>的規格表互相核對。</p></main>''')
+# PE 線號數和磅數，資料在 pe.json
+P=json.loads((B/'pe.json').read_text(encoding='utf-8'));L=P['lines'];S=['0.6','0.8','1','1.2','1.5','2','2.5','3','4'];KG=0.45359237
+for x in L:
+    v=[x['lb'][s] for s in S if s in x['lb']];assert v==sorted(set(v)),x['name']
+pd='{} 年 {} 月 {} 日'.format(*map(int,P['checked'].split('-')))
+rg=lambda s:(min(x['lb'][s] for x in L if s in x['lb']),max(x['lb'][s] for x in L if s in x['lb']))
+hd=''.join(f'<th>{x["brand"]}<br><span lang="ja" style="display:inline-block;width:6.5em;white-space:normal;overflow-wrap:anywhere;font-weight:400;font-size:14px">{E(x["name"])}</span></th>' for x in L)
+t1=''.join(f'<tr><td>{s} 號</td>'+''.join(f'<td>{x["lb"][s]:g} 磅</td>' if s in x['lb'] else '<td>－</td>' for x in L)+f'<td>{rg(s)[0]*KG:.1f}～{rg(s)[1]*KG:.1f} kg</td></tr>' for s in S)
+def need(x,n): return next((s+' 號' for s in S if x['lb'].get(s,0)>=n),'－')
+t2=''.join(f'<tr><td>{n} 磅<small>{n*KG:.1f} kg</small></td>'+''.join(f'<td>{need(x,n)}</td>' for x in L)+'</tr>' for n in (10,12,16,20,25,30,40))
+t3=''.join(f'<tr><td>{s} 號</td><td>{a:g} kg</td><td>{b:g} kg</td><td>{(b-a)/a*100:.0f}%</td><td>{d:.3f} mm</td></tr>' for s,(a,b,d) in P['duel'].items())
+f1=lambda s:'{:g}～{:g} 磅'.format(*rg(s))
+page('pe-line.html','PE 線幾號是幾磅？號數、磅數、公斤對照表','PE 線 0.6 號到 4 號的磅數對照：VARIVAS、DAIWA、DUEL 共 4 款線的官網數字並排，附公斤換算和磅數反查號數，並說明同一號數為什麼磅數不同。',
+f'<h1>PE 線幾號是幾磅？</h1><p>PE 1 號大約是 {f1("1")}，0.6 號是 {f1("0.6")}，2 號是 {f1("2")}。這是 4 款線的官網數字，每款不同，只能當參考值，最後要看你那捲線的包裝。</p>',
+f'''<main class="in txt"><h2>號數對磅數</h2><p>磅數是各品牌官網寫的。最右欄是把最低和最高的磅數換算成公斤（1 磅約 0.4536 公斤），可能和官網的公斤欄差一點點。手機上可以左右滑動表格。</p>
+<div class="sc"><table><thead><tr><th>號數</th>{hd}<th>換算公斤</th></tr></thead><tbody>{t1}</tbody></table></div><p>「－」表示查到的規格表沒有這個號數。</p>
+<h2>從磅數反查號數</h2><p>想要至少幾磅，最細要用到幾號？只比上表有列的號數，「－」表示表裡最粗的也不到。</p>
+<div class="sc"><table><thead><tr><th>至少要</th>{hd}</tr></thead><tbody>{t2}</tbody></table></div>
+<h2>竿子標 4～8 磅，要用幾號 PE？</h2><ul><li><b>先找竿子上有沒有另外標 PE 號數。</b>有的話直接照那個範圍選，不用自己換算。</li><li><b>只有標磅數：</b>表裡的 4 款線，0.6 號就有 {f1("0.6")}，已經超過 8 磅。只照磅數對，會落在比 0.6 號更細的線，表裡沒有列。</li><li><b>想用更粗的線：</b>線的強度會超過竿子標示的上限，先問竿子的廠商或店家能不能這樣配，不要拉到線的最大磅數。</li></ul>
+<h2>同樣 1 號，為什麼磅數不一樣？</h2><ul><li><b>號數講的是粗細，不是強度。</b>不同的原絲和編法，同一號數的強度就會不同。</li><li><b>各家寫的強力也不一定是同一種。</b>VARIVAS 寫「Max. lb」，DUEL 寫「MAX 直線強力」，DAIWA 這款只寫「強力」，沒有註明是最大還是平均。</li><li><b>同一捲線也可能有兩個數字。</b>DUEL HARDCORE X8 同時列出標準強力和 MAX 直線強力，1 號分別是 {P["duel"]["1"][0]:g} kg 和 {P["duel"]["1"][1]:g} kg。比較兩款線之前，先確認看的是同一種數字。</li></ul>
+<div class="sc"><table><thead><tr><th>DUEL HARDCORE X8</th><th>標準強力</th><th>MAX 直線強力</th><th>MAX 多出</th><th>標準直徑</th></tr></thead><tbody>{t3}</tbody></table></div>
+<h2>資料來源</h2><ul>{"".join(f'<li>{x["brand"]}：<a href="{x["url"]}" rel="noopener" lang="ja">{E(x["name"])}</a>（欄位名稱：<span lang="ja">{x["label"]}</span>）</li>' for x in L)}</ul><p>查詢日期：{pd}。號數沒有全部列出，例如 DAIWA 還有 0.4 號和 5 號以上。本站與 VARIVAS、DUEL 也沒有關係，沒有實際測試過這些線。</p></main>''')
 (O/'style.css').write_text(CSS,encoding='utf-8')
 # 舊網址轉址
 R=B.parent/'reel'
