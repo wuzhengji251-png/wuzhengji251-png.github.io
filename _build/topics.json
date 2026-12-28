@@ -14,6 +14,11 @@
    "t": "2026-12-28 11:22",
    "angle": "釣竿規格怎麼看（硬度 ML、M、MH 和餌重）",
    "note": "收了 1 題，上線 1 頁（rod-power.html）。Mobile01 討論串開啟後被導到網站地圖，讀不到內文，只依搜尋結果的標題確認提問。DAIWA シーバスハンターX 的官網頁面已不存在，沒有採用"
+  },
+  {
+   "t": "2026-12-28 18:20",
+   "angle": "捲線器保養（清洗、上油、保養油怎麼選）",
+   "note": "收了 1 題（待做）。今天已上線 1 頁，所以沒有做網頁。搜尋 2 次、開網頁 2 次。PTT 不允許自動讀取，只依搜尋結果的標題確認提問，沒有讀到內文；DAIWA 台灣官網的油品用途一覽表讀得到，可當之後做頁的資料"
   }
  ],
  "topics": [
@@ -40,6 +45,18 @@
    "status": "已上線",
    "page": "rod-power.html",
    "date": "2026-12-28"
+  },
+  {
+   "q": "捲線器保養油怎麼選？油和潤滑脂各用在哪裡？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=5432196",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=3874248",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1353769874.A.C2C.html"
+   ],
+   "why": "Mobile01 和 PTT 三個討論串的標題都在問捲線器保養油；DAIWA 台灣官網有用途一覽表（https://www.daiwa.com/tw/product/support/terminal_tackle/usage_list），可以整理成部位對照表，並標出不能自己上油的地方",
+   "status": "待做",
+   "page": "",
+   "date": ""
   }
  ]
 }
