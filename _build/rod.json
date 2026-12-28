@@ -1,0 +1,31 @@
+{
+"checked": "2026-12-28",
+"src": {
+"lurenist":{"brand":"DAIWA","name":"ルアーニスト","type":"泛用路亞竿","url":"https://www.daiwa.com/jp/product/jif8hho","note":"讀到的是 2026 年 10 月 24 日的頁面版本"},
+"egingx":{"brand":"DAIWA","name":"エギング X","type":"軟絲竿","url":"https://www.daiwa.com/jp/product/f3vkl2k","note":"讀到的是 2026 年 10 月 18 日的頁面版本"},
+"fcbass":{"brand":"Major Craft","name":"NEWファーストキャスト バスモデル","type":"黑鱸竿","url":"https://www.majorcraft.co.jp/rod/new-fc-bass/fcbs/","note":"官網寫 2027 年 3 月預定發售"},
+"fcsea":{"brand":"Major Craft","name":"NEWファーストキャスト シーバスモデル","type":"海鱸竿","url":"https://www.majorcraft.co.jp/rod/new-fc-seabass/fcsb/","note":"官網寫 2026 年 10 月預定發售"},
+"fceging":{"brand":"Major Craft","name":"NEWファーストキャスト エギングモデル","type":"軟絲竿","url":"https://www.majorcraft.co.jp/rod/new-fc-eging/fce/","note":"官網寫 2026 年 10 月預定發售"}
+},
+"lure": [
+["lurenist","XUL","60XUL",[0.8,5],"g",[1,4],null],
+["lurenist","UL","56UL、63UL、74UL-S",[1,6],"g",[2,6],null],
+["lurenist","L","63L、66L、68L-S、76L",[2,10],"g",[3,8],["0.6","1.0","只有 76L 有標"]],
+["lurenist","ML","76ML、83ML、86ML、90ML、96ML",[5,25],"g",[6,12],["0.6","1.2",""]],
+["lurenist","M","86M、90M、96M",[7,35],"g",[8,16],["0.6","1.5",""]],
+["lurenist","MH","96MH",[10,40],"g",[10,20],["0.8","2.0",""]],
+["fcbass","L","FCBS-662L",["1/16","1/4"],"oz",[4,8],null],
+["fcbass","ML","FCBS-662ML",["1/8","3/8"],"oz",[5,10],null],
+["fcbass","M","FCBC-662M（槍柄）",["1/4","3/4"],"oz",[10,16],null],
+["fcbass","MH","FCBC-662MH（槍柄）",["1/4","1"],"oz",[12,20],null],
+["fcbass","H","FCBC-702H（槍柄）",["3/8","3/2"],"oz",[12,25],null],
+["fcsea","ML","FCSB-902ML、962ML",[7,35],"g",null,["0.6","1.5",""]],
+["fcsea","M","FCSB-962M",[10,45],"g",null,["0.8","2.0",""]]
+],
+"egi": [
+["egingx","ML","83ML、86ML",["1.8","3.5"],["0.4","1.0"]],
+["egingx","M","83M、86M",["2.5","4.0"],["0.4","1.0"]],
+["fceging","ML","FCE-792ML、832ML、862ML",["1.5","3.5"],["0.4","1.0"]],
+["fceging","M","FCE-832M、862M",["2.0","4.0"],["0.4","1.2"]]
+]
+}

@@ -38,7 +38,7 @@ footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr 1fr}.f2 input{grid-column:1/-1}header .b{width:100%}.g{grid-template-columns:minmax(0,1fr)}}'''
 WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q75 4 150 24T300 24T450 24T600 24T750 24T900 24T1050 24T1200 24V46H0Z" fill="#fff"/></svg>'
 def page(f,title,desc,hero,body,js=''):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅')]);url=U+('' if f=='index.html' else f)
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪')]);url=U+('' if f=='index.html' else f)
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
@@ -54,7 +54,7 @@ chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button 
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
 f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
-<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div></main>''',
+<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
 # EXIST 比較
 N={r[0]:r for r in D['exist27']};assert len(N)==24
@@ -95,6 +95,37 @@ f'''<main class="in txt"><h2>號數對磅數</h2><p>磅數是各品牌官網寫�
 <h2>同樣 1 號，為什麼磅數不一樣？</h2><ul><li><b>號數講的是粗細，不是強度。</b>不同的原絲和編法，同一號數的強度就會不同。</li><li><b>各家寫的強力也不一定是同一種。</b>VARIVAS 寫「Max. lb」，DUEL 寫「MAX 直線強力」，DAIWA 這款只寫「強力」，沒有註明是最大還是平均。</li><li><b>同一捲線也可能有兩個數字。</b>DUEL HARDCORE X8 同時列出標準強力和 MAX 直線強力，1 號分別是 {P["duel"]["1"][0]:g} kg 和 {P["duel"]["1"][1]:g} kg。比較兩款線之前，先確認看的是同一種數字。</li></ul>
 <div class="sc"><table><thead><tr><th>DUEL HARDCORE X8</th><th>標準強力</th><th>MAX 直線強力</th><th>MAX 多出</th><th>標準直徑</th></tr></thead><tbody>{t3}</tbody></table></div>
 <h2>資料來源</h2><ul>{"".join(f'<li>{x["brand"]}：<a href="{x["url"]}" rel="noopener" lang="ja">{E(x["name"])}</a>（欄位名稱：<span lang="ja">{x["label"]}</span>）</li>' for x in L)}</ul><p>查詢日期：{pd}。號數沒有全部列出，例如 DAIWA 還有 0.4 號和 5 號以上。本站與 VARIVAS、DUEL 也沒有關係，沒有實際測試過這些線。</p></main>''')
+# 路亞竿硬度和餌重，資料在 rod.json
+from fractions import Fraction as Fr
+W=json.loads((B/'rod.json').read_text(encoding='utf-8'));Q=W['src'];OZ=28.349523125;PW=['XUL','UL','L','ML','M','MH','H']
+gm=lambda r:[float(Fr(v))*OZ if r[4]=='oz' else float(v) for v in r[3]]
+for r in W['lure']: assert gm(r)[0]<gm(r)[1] and r[1] in PW and r[0] in Q,r
+gs=lambda r:'{}～{} g'.format(*(f'{v:.1f}' if r[4]=='oz' else f'{v:g}' for v in gm(r)))
+oz=lambda v:{'3/2':'1 1/2'}.get(v,v)
+wd='{} 年 {} 月 {} 日'.format(*map(int,W['checked'].split('-')))
+get=lambda k,p:next((r for r in W['lure'] if r[0]==k and r[1]==p),None)
+K=['fcbass','lurenist','fcsea'];hk=''.join(f'<th>{Q[k]["type"]}<br><span style="font-weight:400;font-size:14px">{Q[k]["brand"]}</span></th>' for k in K)
+cell=lambda r:'<td>－</td>' if not r else f'<td>{gs(r)}'+(f'<small>{oz(r[3][0])}～{oz(r[3][1])} oz</small>' if r[4]=='oz' else '')+'</td>'
+w1=''.join(f'<tr><td>{p}</td>'+''.join(cell(get(k,p)) for k in K)+'</tr>' for p in PW)
+def fit(k,g): return '、'.join(r[1] for r in W['lure'] if r[0]==k and gm(r)[0]<=g<=gm(r)[1]) or '－'
+w2=''.join(f'<tr><td>{g} g</td>'+''.join(f'<td>{fit(k,g)}</td>' for k in K)+'</tr>' for g in (3,5,10,15,20,30,40))
+w3=''.join(f'<tr><td>{r[1]}<small>{Q[r[0]]["brand"]}</small></td><td>{r[3][0]}～{r[3][1]} 號</td><td>{r[4][0]}～{r[4][1]} 號</td><td style="white-space:normal;min-width:11em">{r[2]}</td></tr>' for r in sorted(W['egi'],key=lambda r:PW.index(r[1])))
+w4=''.join(f'<tr><td>{r[1]}<small>{Q[r[0]]["type"]}</small></td><td>{gs(r)}</td><td>{f"{r[5][0]}～{r[5][1]} 磅" if r[5] else "－"}</td><td>{f"{r[6][0]}～{r[6][1]} 號" if r[6] else "－"}{f"<small>{r[6][2]}</small>" if r[6] and r[6][2] else ""}</td><td style="white-space:normal;min-width:11em">{r[2]}</td></tr>' for k in K for r in W['lure'] if r[0]==k)
+ml=[gs(get(k,'ML')) for k in K];mm=gs(get('lurenist','M'));assert get('lurenist','M')[3]==get('fcsea','ML')[3]
+tm=gm(get('fcsea','ML'))[1]/gm(get('fcbass','ML'))[1]
+page('rod-power.html','路亞竿 ML 和 M 差在哪？硬度、餌重、線號對照表','路亞竿的 L、ML、M、MH 能丟幾克？把 DAIWA 和 Major Craft 官網的黑鱸竿、泛用竿、海鱸竿、軟絲竿規格並排，附餌重反查硬度和適合線號。',
+f'<h1>路亞竿 ML 和 M 差在哪？</h1><p>M 比 ML 硬一級，能丟的餌也比較重。以 DAIWA 一款泛用竿來說，ML 是 {ml[1]}，M 是 {mm}。但字母不是統一標準，不同種類的竿子不能只比字母，要看竿子上標的餌重。</p>',
+f"""<main class="in txt"><h2>同一個字母，能丟幾克？</h2><p>由軟到硬是 XUL、UL、L、ML、M、MH、H。下面是 3 個系列的官網餌重。黑鱸竿官網只寫盎司，公克是換算的（1 oz 約 28.35 g）。手機上可以左右滑動表格。</p>
+<div class="sc"><table><thead><tr><th>硬度</th>{hk}</tr></thead><tbody>{w1}</tbody></table></div><p>「－」表示這個系列沒有這個硬度。</p>
+<ul><li><b>同樣是 ML：</b>黑鱸竿最重到 {gm(get("fcbass","ML"))[1]:.1f} g，海鱸竿到 {gm(get("fcsea","ML"))[1]:g} g，上限差 {tm:.1f} 倍。</li><li><b>字母不同，範圍也可能一樣：</b>這款海鱸竿的 ML 和泛用竿的 M，都是 {mm}。</li><li><b>這是參考值：</b>只比了這幾款，其他廠牌和系列會不一樣。</li></ul>
+<h2>從餌重反查硬度</h2><p>先想好最常丟幾克的餌，再看哪些硬度的標示範圍有包含它。</p>
+<div class="sc"><table><thead><tr><th>餌重</th>{hk}</tr></thead><tbody>{w2}</tbody></table></div><p>同一格有好幾個硬度時，可以看常用的餌落在範圍的哪裡，不要剛好貼著上限或下限。用鉛頭鉤加軟蟲時，兩個的重量要加起來算。</p>
+<h2>軟絲竿看的是木蝦號數</h2><p>這兩款軟絲竿的官網規格表標的是木蝦（餌木）號數，沒有寫公克，所以不能直接和上面的表比。</p>
+<div class="sc"><table><thead><tr><th>硬度</th><th>木蝦</th><th>PE 線</th><th>型號</th></tr></thead><tbody>{w3}</tbody></table></div>
+<p>兩個牌子的 ML 都到 3.5 號，M 都到 4 號。所以用 3.5 號木蝦，兩種硬度都在範圍內；要用到 4 號，這兩款就要選 M。</p>
+<h2>第一支竿子，規格照這個順序看</h2><ul><li><b>1. 餌重：</b>標示 g 或 oz，先確定包含你要用的餌。</li><li><b>2. 線：</b>標示 lb 的通常是尼龍線或碳纖線，PE 線看號數。兩種不要混著看，PE 的磅數可以查<a href="pe-line.html">PE 線對照表</a>。</li><li><b>3. 硬度字母：</b>只拿來比同一個系列裡哪支比較硬。</li><li><b>4. 調性：</b>和硬度是兩回事，講的是竿子從哪裡開始彎。Major Craft 標 R、RF、F，分別是 Regular、Regular Fast、Fast；越偏 Fast，彎的位置越靠近竿尖。</li><li><b>5. 長度：</b>DAIWA 這款的型號 86ML，86 就是 8 呎 6 吋，後面才是硬度。</li></ul>
+<h2>完整規格</h2><div class="sc"><table><thead><tr><th>硬度</th><th>餌重</th><th>線（磅）</th><th>PE 線</th><th>型號</th></tr></thead><tbody>{w4}</tbody></table></div><p>「－」表示官網規格表沒有寫。DAIWA 的磅數欄寫明是尼龍線；Major Craft 只寫「線」。</p>
+<h2>資料來源</h2><ul>{"".join(f'<li>{x["brand"]}：<a href="{x["url"]}" rel="noopener" lang="ja">{E(x["name"])}</a>（{x["type"]}，{x["note"]}）</li>' for x in Q.values())}</ul><p>查詢日期：{wd}。都是日本官網的規格，台灣賣的版本請以竿身標示為準。本站與 Major Craft 也沒有關係，沒有實際使用過這些竿子。</p></main>""")
 (O/'style.css').write_text(CSS,encoding='utf-8')
 # 舊網址轉址
 R=B.parent/'reel'

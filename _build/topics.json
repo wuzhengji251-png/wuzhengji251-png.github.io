@@ -9,6 +9,11 @@
    "t": "2026-12-27 18:19",
    "angle": "PE 線號數和磅數",
    "note": "收了 1 題，上線 1 頁（pe-line.html）。Mobile01 討論串開啟後被導到網站地圖，PTT 不允許自動讀取，所以只依搜尋結果的標題確認提問，沒有讀到內文"
+  },
+  {
+   "t": "2026-12-28 11:22",
+   "angle": "釣竿規格怎麼看（硬度 ML、M、MH 和餌重）",
+   "note": "收了 1 題，上線 1 頁（rod-power.html）。Mobile01 討論串開啟後被導到網站地圖，讀不到內文，只依搜尋結果的標題確認提問。DAIWA シーバスハンターX 的官網頁面已不存在，沒有採用"
   }
  ],
  "topics": [
@@ -23,6 +28,18 @@
    "status": "已上線",
    "page": "pe-line.html",
    "date": "2026-12-27"
+  },
+  {
+   "q": "新手第一支路亞竿怎麼選？規格上的 ML、M、餌重怎麼看？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=2183461",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=5143959",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1556616758.A.D15.html"
+   ],
+   "why": "Mobile01 和 PTT 都有新手在問路亞竿怎麼選；現有教學多是沒寫來源的通用範圍，可以用官網規格比較不同竿種的同一個硬度",
+   "status": "已上線",
+   "page": "rod-power.html",
+   "date": "2026-12-28"
   }
  ]
 }
