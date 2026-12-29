@@ -38,7 +38,7 @@ footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr 1fr}.f2 input{grid-column:1/-1}header .b{width:100%}.g{grid-template-columns:minmax(0,1fr)}}'''
 WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q75 4 150 24T300 24T450 24T600 24T750 24T900 24T1050 24T1200 24V46H0Z" fill="#fff"/></svg>'
 def page(f,title,desc,hero,body,js=''):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪')]);url=U+('' if f=='index.html' else f)
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f)
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
@@ -54,7 +54,7 @@ chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button 
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
 f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
-<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div></main>''',
+<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div><div class="box"><h3>捲線器該上油還是上脂？</h3><p>SHIMANO 和 DAIWA 對同一個部位的說法不一樣，照部位並排給你看。<a href="reel-oil.html">看對照表</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
 # EXIST 比較
 N={r[0]:r for r in D['exist27']};assert len(N)==24
@@ -126,6 +126,27 @@ f"""<main class="in txt"><h2>同一個字母，能丟幾克？</h2><p>由軟到�
 <h2>第一支竿子，規格照這個順序看</h2><ul><li><b>1. 餌重：</b>標示 g 或 oz，先確定包含你要用的餌。</li><li><b>2. 線：</b>標示 lb 的通常是尼龍線或碳纖線，PE 線看號數。兩種不要混著看，PE 的磅數可以查<a href="pe-line.html">PE 線對照表</a>。</li><li><b>3. 硬度字母：</b>只拿來比同一個系列裡哪支比較硬。</li><li><b>4. 調性：</b>和硬度是兩回事，講的是竿子從哪裡開始彎。Major Craft 標 R、RF、F，分別是 Regular、Regular Fast、Fast；越偏 Fast，彎的位置越靠近竿尖。</li><li><b>5. 長度：</b>DAIWA 這款的型號 86ML，86 就是 8 呎 6 吋，後面才是硬度。</li></ul>
 <h2>完整規格</h2><div class="sc"><table><thead><tr><th>硬度</th><th>餌重</th><th>線（磅）</th><th>PE 線</th><th>型號</th></tr></thead><tbody>{w4}</tbody></table></div><p>「－」表示官網規格表沒有寫。DAIWA 的磅數欄寫明是尼龍線；Major Craft 只寫「線」。</p>
 <h2>資料來源</h2><ul>{"".join(f'<li>{x["brand"]}：<a href="{x["url"]}" rel="noopener" lang="ja">{E(x["name"])}</a>（{x["type"]}，{x["note"]}）</li>' for x in Q.values())}</ul><p>查詢日期：{wd}。都是日本官網的規格，台灣賣的版本請以竿身標示為準。本站與 Major Craft 也沒有關係，沒有實際使用過這些竿子。</p></main>""")
+# 捲線器油和潤滑脂，資料在 oil.json
+Z=json.loads((B/'oil.json').read_text(encoding='utf-8'));zd='{} 年 {} 月 {} 日'.format(*map(int,Z['checked'].split('-')))
+assert all(len(r)==3 and all(r) for r in Z['spinning']+Z['daiwa']) and all(v[2].startswith('https://') for v in Z['src'].values())
+wr='style="white-space:normal;min-width:11em;text-align:left"'
+def oc(t):
+    a,c,b=t.partition('：');return f'<td {wr}>'+(f'<b>{ {"油":"油","脂":"潤滑脂","不要上":"不要上"}[a]}</b><small>{E(b)}</small>' if c and a in ('油','脂','不要上') else E(t))+'</td>'
+o1=''.join(f'<tr><td style="white-space:normal;min-width:6em">{E(a)}</td>{oc(b)}{oc(c)}</tr>' for a,b,c in Z['spinning'])
+o2=''.join(f'<tr><td style="white-space:normal;min-width:9em"><span lang="ja">{E(a)}</span><small>{b}</small></td><td {wr}>{E(c)}</td></tr>' for a,b,c in Z['daiwa'])
+o3=''.join(f'<li>{v[0]}：<a href="{v[2]}" rel="noopener" lang="{"en" if k=="d2" else "ja"}">{E(v[1])}</a>（{v[3]}）</li>' for k,v in Z['src'].items())
+page('reel-oil.html','捲線器保養油怎麼選？油和潤滑脂各上哪裡','紡車捲線器的握把、導線輪、主軸、煞車該上油還是潤滑脂？把 SHIMANO 和 DAIWA 官網的說法照部位並排，並標出不能自己上油的地方。',
+'<h1>捲線器該上油還是上脂？</h1><p>沒有一種油能用在全部的地方，而且兩個牌子的說法不同。差最多的是紡車的主軸：SHIMANO 教你在軸承處噴一點油，DAIWA 則說不要上。先看牌子，再看部位。</p>',
+f'''<main class="in txt"><h2>紡車捲線器：照部位看</h2><p>油比較稀，潤滑脂（グリス，常叫牛油）比較稠。下表是兩家官網寫的做法。每個機種可以上油的地方不同，和你的說明書不一樣時，以說明書為準。手機上可以左右滑動表格。</p>
+<div class="sc"><table><thead><tr><th>部位</th><th {wr}>SHIMANO</th><th {wr}>DAIWA</th></tr></thead><tbody>{o1}</tbody></table></div>
+<p>DAIWA 的握把和導線輪做法來自英文網站，以澳洲氣候為例；日本官網的油品表沒有提到導線輪。</p>
+<h2>這些地方不要自己上</h2><ul><li><b>DAIWA 的磁封和單向離合器：</b>官網寫明油和潤滑脂都不能加。英文網站說，磁封部位要送回服務中心保養。</li><li><b>DAIWA 的排水孔：</b>不要從這裡灌油。</li><li><b>DAIWA 紡車的主軸：</b>英文網站說，從主軸滴油是單向離合器打滑最常見的原因。</li><li><b>SHIMANO 的單向離合器：</b>絕對不能用指定以外的油或脂。</li><li><b>SHIMANO 做過撥水處理的零件：</b>沾到油會變得不撥水，所以有些不能上油。</li></ul>
+<h2>DAIWA 的 5 種油品，不能用在哪裡？</h2><p>由稠到稀排列。官網列的是「不建議使用的地方」，不是建議清單。</p>
+<div class="sc"><table><thead><tr><th>油品</th><th {wr}>不建議用在</th></tr></thead><tbody>{o2}</tbody></table></div>
+<h2>可以兩個牌子混著用嗎？</h2><p>SHIMANO 的保養教學要求用自家的油品；DAIWA 說，用了建議以外的油品而損壞，不在保證範圍。最保險的做法是照捲線器的牌子買。DAIWA 英文網站也不建議把噴霧式的滲透潤滑劑直接噴在捲線器上。</p>
+<h2>上油之前，先洗乾淨</h2><p>這是 SHIMANO 紡車教學的順序，其他牌子請看說明書。</p><ul><li><b>1. 洗：</b>線杯不要拆，煞車輕輕鎖緊，用自來水沖。不要泡水，不要用溫水，沖的時候不要轉握把。</li><li><b>2. 乾：</b>擦乾後放在陰涼通風的地方。不要曬太陽、吹熱風，也不要用噴氣罐吹水。</li><li><b>3. 上油：</b>只上看得到的地方，不要拆開機身，多的擦掉。</li></ul>
+<h2>多久要送修保養？</h2><ul><li><b>DAIWA：</b>建議一年一次。</li><li><b>SHIMANO：</b>教學寫一般一年一次，常釣的人大約半年一次；油品表那頁則寫以半年一次為準。</li><li><b>掉進海裡：</b>SHIMANO 建議直接送去拆洗。</li></ul>
+<h2>資料來源</h2><ul>{o3}</ul><p>查詢日期：{zd}。以上用自己的話整理，沒有實際測試過這些油品。台灣賣的油品和送修方式，請問代理商或店家。</p></main>''')
 (O/'style.css').write_text(CSS,encoding='utf-8')
 # 舊網址轉址
 R=B.parent/'reel'
