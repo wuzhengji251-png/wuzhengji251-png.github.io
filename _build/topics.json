@@ -34,6 +34,11 @@
    "t": "2026-12-30 11:20",
    "angle": "前導線（碳纖線）怎麼配、要不要綁",
    "note": "收了 1 題（待做）。最近 7 天已上線 3 頁，再做會超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次。討論串只依搜尋結果的標題確認提問，沒有讀內文"
+  },
+  {
+   "t": "2026-12-30 18:19",
+   "angle": "雙軸捲線器（小烏龜）和紡車輪怎麼選",
+   "note": "收了 1 題（待做）。最近 7 天已上線 3 頁，再做會超過上限，所以沒有做網頁。搜尋 3 次、開網頁 0 次。討論串只依搜尋結果的標題確認提問，沒有讀內文"
   }
  ],
  "topics": [
@@ -95,6 +100,19 @@
     "https://www.mobile01.com/topicdetail.php?f=579&t=5643615"
    ],
    "why": "PTT 和 Mobile01 三個討論串的標題都在問前導線；DAIWA 日本官網的前導線規格有磅數和參考號數（https://www.daiwa.com/jp/product/gp2mdvd），可以整理成號數磅數對照，再和 PE 線頁並排。官網這頁沒寫 PE 配法和長度，做頁前要另找廠商資料；25lb 在品名寫 7 號、參考欄寫 6 號，要再核對",
+   "status": "待做",
+   "page": "",
+   "date": ""
+  },
+  {
+   "q": "小烏龜（雙軸捲線器）新手怎麼選？從直柄紡車輪換過去要注意什麼？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=5648494",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1538563880.A.588.html",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4046810",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4116442"
+   ],
+   "why": "Mobile01 和 PTT 各有一串標題直接在問小烏龜怎麼選，另外兩串標題在問小搞搞為何多用小烏龜、小烏龜用尼龍線還是 PE 線；搜尋到 DAIWA 台灣官網有雙軸機種的產品頁（https://www.daiwa.com/tw/product/nvb3afh），之後可以試著和紡車輪並排規格。還沒打開官網頁，做頁前要先確認規格讀得到",
    "status": "待做",
    "page": "",
    "date": ""
