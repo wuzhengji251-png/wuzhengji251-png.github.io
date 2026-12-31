@@ -70,7 +70,7 @@ def page(f,title,desc,hero,body,js=''):
         body=a+'<div class="box"><h3>到蝦皮看價格</h3><p>以下是分潤連結。你從這裡購買，本站可能會收到佣金。</p><ul>'+''.join(f'<li><a href="{E(x["url"])}" rel="sponsored noopener">{E(x["name"])}</a></li>' for x in sh)+'</ul></div>'+m+b
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{U}og.png"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css"></head>
 <body><header><div class="in"><a class="b" href="index.html">釣具新品日曆</a>{nav}</div></header><div class="hero"><div class="in">{hero}</div>{WAVE}</div>{body}
 <footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，{'本頁有蝦皮分潤連結，沒有放廣告' if sh else '本頁沒有放廣告或分潤連結' if any(SH.values()) else '目前沒有放廣告或分潤連結'}。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def card(x):
