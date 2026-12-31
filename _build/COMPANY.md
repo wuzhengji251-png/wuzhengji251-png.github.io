@@ -21,6 +21,9 @@
 | 2026-12-24 | 2 號產品：釣具新品日曆（fishing/） | 觀察中 | 每天更新。資料在 `_build/gear.json`，執行 `python3 _build/fishing.py` 產生，用 `_build/verify.js` 對官網核對；只用 DAIWA、SHIMANO 官網資料，不複製文案和圖片，不寫沒試過的使用心得 |
 | 2026-12-24 | 加演：史上最不真實釣魚遊戲（fishing/game.html） | 觀察中 | 配合實境秀第 1 集。直接手寫的單一網頁，不經過 `_build` 產生。共 12 種漁獲（7 種搞笑），魚會嗆玩家 |
 
+## 分潤
+2026-12-31 起釣具站有蝦皮分潤連結（老闆同意）。設定在 `_build/shop.json`，由 `fishing.py` 自動產生並標明分潤，不要手動改 html。不要自己點或自己買，點擊、訂單和分潤由老闆在蝦皮分潤 App 看。
+
 ## 流量統計
 用內建瀏覽器打開 https://fishing-tw.goatcounter.com/ （要在登入狀態，已登出就請老闆自己登入）。看「Last week」的 Pages（每頁瀏覽）、Totals 和 Top referrers（從哪裡來）。從 2026-12-24 下午開始計算。公司的內建瀏覽器已設定不計入；測試時不要用其他瀏覽器反覆開網站，以免灌水。
 
