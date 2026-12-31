@@ -1,1 +1,10 @@
-{}
+{
+ "id": "",
+ "pages": {
+  "index.html": [{"q": "DAIWA 捲線器"}, {"q": "SHIMANO 捲線器"}, {"q": "路亞竿"}],
+  "exist-27-22.html": [{"q": "DAIWA EXIST"}],
+  "pe-line.html": [{"q": "VARIVAS PE線"}, {"q": "DAIWA PE線"}, {"q": "DUEL PE線"}],
+  "rod-power.html": [{"q": "DAIWA 路亞竿"}, {"q": "Major Craft 路亞竿"}],
+  "reel-oil.html": [{"q": "SHIMANO 捲線器 保養油"}, {"q": "DAIWA 捲線器 保養油"}]
+ }
+}

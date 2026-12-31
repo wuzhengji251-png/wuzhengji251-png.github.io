@@ -20,12 +20,18 @@ for x in I:
     if k in seen: err.append(t+'：重複')
     seen.add(k)
 if G['checked']>(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=8)).date().isoformat(): err.append('查詢日期是未來')
-# 分潤連結在 shop.json：{"頁面檔名":[{"name":"顯示文字","url":"蝦皮分潤連結"}]}。沒有連結的頁面完全不變；有連結的頁面會自動標明分潤
-SH=json.loads((B/'shop.json').read_text(encoding='utf-8'));PG=('index.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
-for f,v in SH.items():
+# 分潤連結在 shop.json：id 是蝦皮分潤 ID（本來就會出現在公開連結裡），pages 是每頁要放的搜尋字 q，或現成的分潤短連結 url。id 空白時 q 不會顯示，網頁不變
+# 連結格式照蝦皮官方說明 https://help.shopee.tw/portal/10/article/172901 ：s.shopee.tw/an_redir?origin_link=…&affiliate_id=…&sub_id=…
+from urllib.parse import quote
+SJ=json.loads((B/'shop.json').read_text(encoding='utf-8'));SH={};PG=('index.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
+if not re.fullmatch(r'\d*',SJ['id']): err.append('shop.json：id 只能是數字')
+for f,v in SJ['pages'].items():
     if f not in PG: err.append(f+'：shop.json 沒有這個頁面')
     for x in v:
-        if not x.get('name') or not re.match(r'https://(s\.shopee\.tw|shope\.ee)/\w',x.get('url','')): err.append(f+'：要有名稱，而且網址要是蝦皮分潤短連結')
+        if x.get('q'):
+            if SJ['id']: SH.setdefault(f,[]).append({'name':'在蝦皮搜尋「'+x['q']+'」','url':'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(x['q']),safe='')+'&affiliate_id='+SJ['id']+'&sub_id=fishing-'+re.sub(r'\W','',f[:-5])})
+        elif x.get('name') and re.match(r'https://(s\.shopee\.tw|shope\.ee)/\w',x.get('url','')): SH.setdefault(f,[]).append(x)
+        else: err.append(f+'：要有 q，或名稱加蝦皮分潤短連結')
 if err: print('沒有通過：\n'+'\n'.join(err));sys.exit(1)
 I.sort(key=lambda x:(x['m'],CATS.index(x['cat']),x['brand']))
 U='https://wuzhengji251-png.github.io/fishing/';ck='{} 年 {} 月 {} 日'.format(*map(int,G['checked'].split('-')))
