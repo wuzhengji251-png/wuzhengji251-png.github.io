@@ -39,6 +39,11 @@
    "t": "2026-12-30 18:19",
    "angle": "雙軸捲線器（小烏龜）和紡車輪怎麼選",
    "note": "收了 1 題（待做）。最近 7 天已上線 3 頁，再做會超過上限，所以沒有做網頁。搜尋 3 次、開網頁 0 次。討論串只依搜尋結果的標題確認提問，沒有讀內文"
+  },
+  {
+   "t": "2026-12-31 11:20",
+   "angle": "磯釣竿號數和長度怎麼看、新手怎麼選",
+   "note": "收了 1 題（待做）。最近 7 天已上線 3 頁，再做會超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次（DAIWA 日本官網規格表，讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
   }
  ],
  "topics": [
@@ -113,6 +118,19 @@
     "https://www.mobile01.com/topicdetail.php?f=579&t=4116442"
    ],
    "why": "Mobile01 和 PTT 各有一串標題直接在問小烏龜怎麼選，另外兩串標題在問小搞搞為何多用小烏龜、小烏龜用尼龍線還是 PE 線；搜尋到 DAIWA 台灣官網有雙軸機種的產品頁（https://www.daiwa.com/tw/product/nvb3afh），之後可以試著和紡車輪並排規格。還沒打開官網頁，做頁前要先確認規格讀得到",
+   "status": "待做",
+   "page": "",
+   "date": ""
+  },
+  {
+   "q": "新手第一支磯釣竿怎麼選？1.5 號、2 號、3 號和 4.5 米、5.3 米差在哪？",
+   "sources": [
+    "https://www.ptt.cc/bbs/FishShrimp/M.1624823735.A.BEB.html",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1724932741.A.C24.html",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4489319",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=6110148"
+   ],
+   "why": "PTT 和 Mobile01 各有兩串標題在問新手磯釣竿怎麼選；DAIWA 日本官網的磯竿規格表讀得到（https://www.daiwa.com/jp/product/wurk2jj），有各號數的適合子線、錘負荷、長度和自重，可以做成號數對照表，差值用程式算。這頁沒有 1 號竿，做頁前要另找有 1 號竿的官網頁",
    "status": "待做",
    "page": "",
    "date": ""
