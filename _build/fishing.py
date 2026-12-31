@@ -25,11 +25,23 @@ if G['checked']>(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=8)).date().
 from urllib.parse import quote
 SJ=json.loads((B/'shop.json').read_text(encoding='utf-8'));SH={};PG=('index.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
 if not re.fullmatch(r'\d*',SJ['id']): err.append('shop.json：id 只能是數字')
+def shop(q,sub): return 'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(q),safe='')+'&affiliate_id='+SJ['id']+'&sub_id=fishing-'+sub
+# 新品卡片的搜尋字：捲線器用品牌加型號，其他用品牌加中文種類（日文商品名在蝦皮多半搜不到）
+def term(x):
+    b,c,t,n=x['brand'],x['cat'],x['sub'],x['name']
+    has=lambda *k:any(i in t for i in k)
+    if c=='捲線器':
+        w=re.sub(r'^\d\d |（.*?）','',n).split();return b+' '+' '.join(w[:2] if w[0] in ('OCEA','TOURNAMENT') else w[:1])
+    if c=='釣竿': return b+' '+('溪流竿' if t=='溪流' else '香魚竿' if t=='香魚' else '磯釣竿' if has('磯釣') else '池釣竿' if has('池釣') else '路亞竿' if has('路亞','鱸魚','鱒魚','岸拋') else '船釣竿')
+    if c=='假餌': return b+' '+('木蝦' if t=='軟絲' else '透抽 假餌' if has('透抽') else '鐵板' if has('鐵板') else '路亞 假餌')
+    if c=='冰箱': return b+' 釣魚冰箱'
+    if c=='包袋、竿袋': return b+' '+('竿袋' if t=='竿袋' else '餌桶' if has('餌桶') else '釣魚包')
+    return {'撈網':b+' 撈網','魚群探測器':'魚群探測器','釣線（碳纖線）':b+' 碳纖線','船釣釣組':'船釣 釣組','電池':'電動捲線器 電池'}.get(t,b+' 釣魚 配件')
 for f,v in SJ['pages'].items():
     if f not in PG: err.append(f+'：shop.json 沒有這個頁面')
     for x in v:
         if x.get('q'):
-            if SJ['id']: SH.setdefault(f,[]).append({'name':'在蝦皮搜尋「'+x['q']+'」','url':'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(x['q']),safe='')+'&affiliate_id='+SJ['id']+'&sub_id=fishing-'+re.sub(r'\W','',f[:-5])})
+            if SJ['id']: SH.setdefault(f,[]).append({'name':'在蝦皮搜尋「'+x['q']+'」','url':shop(x['q'],re.sub(r'\W','',f[:-5]))})
         elif x.get('name') and re.match(r'https://(s\.shopee\.tw|shope\.ee)/\w',x.get('url','')): SH.setdefault(f,[]).append(x)
         else: err.append(f+'：要有 q，或名稱加蝦皮分潤短連結')
 if err: print('沒有通過：\n'+'\n'.join(err));sys.exit(1)
@@ -44,6 +56,7 @@ header .in{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-blo
 .f2{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px}input,select{min-height:44px;width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding-inline:12px}
 main{padding-block:10px 56px}main h2{font-size:26px;font-weight:900;color:var(--deep);margin:34px 0 12px}main h2 small{font-size:16px;font-weight:400;color:var(--mut);margin-left:8px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.c{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.c h3{font-size:18px;line-height:1.4;margin-top:6px;overflow-wrap:anywhere}.t{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mut)}.t b{color:var(--ink)}.k{font-weight:700;color:var(--hot)}.k.a{color:var(--ok)}.c p{font-size:15px;color:var(--mut);margin-top:4px}.c .p{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.p a{font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center;flex:none}
+.c .s{font-size:15px;min-height:44px;display:flex;align-items:center;border-top:1px solid var(--line);margin-top:6px}
 .box{background:var(--sky);border-radius:12px;padding:20px;margin-top:34px}.none{padding:40px 0;color:var(--mut)}
 .sc{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}tr:last-child td{border-bottom:0}th{font-size:15px;color:var(--deep);background:var(--sky)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:700}td small{display:block;color:var(--mut);font-size:14px;font-weight:400}.chg{font-weight:700;color:var(--hot)}ul{padding-left:1.2em;max-width:42em}li{margin:6px 0}.txt p{max-width:42em}
 footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}footer p{max-width:56em;margin-top:8px}
@@ -52,7 +65,8 @@ WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><
 def page(f,title,desc,hero,body,js=''):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f);sh=SH.get(f,[])
     if sh:
-        a,m,b=body.rpartition('</main>');assert m
+        a,m,b=body.rpartition('</main>') if f=='index.html' else body.partition('</table></div>');assert m
+        if f!='index.html': a,m=a+m,''
         body=a+'<div class="box"><h3>到蝦皮看價格</h3><p>以下是分潤連結。你從這裡購買，本站可能會收到佣金。</p><ul>'+''.join(f'<li><a href="{E(x["url"])}" rel="sponsored noopener">{E(x["name"])}</a></li>' for x in sh)+'</ul></div>'+m+b
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,13 +75,13 @@ def page(f,title,desc,hero,body,js=''):
 <footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，{'本頁有蝦皮分潤連結，沒有放廣告' if sh else '本頁沒有放廣告或分潤連結' if any(SH.values()) else '目前沒有放廣告或分潤連結'}。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def card(x):
     k={'新品':'<span class="k">全新</span>','加款':'<span class="k a">加款、加色</span>','':''}[x['kind']]
-    return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div></article>'''
+    return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div>{f'<a class="s" href="{E(shop(term(x),"card"))}" rel="sponsored noopener">蝦皮找「{E(term(x))}」</a>' if SJ['id'] else ''}</article>'''
 out=''
 for m in sorted({x['m'] for x in I}):
     y,n=m.split('-');L=[x for x in I if x['m']==m];out+=f'<section><h2>{y} 年 {int(n)} 月<small>{len(L)} 項</small></h2><div class="g">{"".join(map(card,L))}</div></section>'
 chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button aria-pressed="false" data-v="{c}">{c}</button>' for c in CATS if any(x['cat']==c for x in I))
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
-f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}</p>',
+f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}{"。「蝦皮找」是分潤連結，你從那裡購買，本站可能會收到佣金；搜尋結果是同類商品，不一定有這一款。" if SJ["id"] else ""}</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
 <main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div><div class="box"><h3>捲線器該上油還是上脂？</h3><p>SHIMANO 和 DAIWA 對同一個部位的說法不一樣，照部位並排給你看。<a href="reel-oil.html">看對照表</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
