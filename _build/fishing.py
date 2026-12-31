@@ -23,7 +23,7 @@ if G['checked']>(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=8)).date().
 # 分潤連結在 shop.json：id 是蝦皮分潤 ID（本來就會出現在公開連結裡），pages 是每頁要放的搜尋字 q，或現成的分潤短連結 url。id 空白時 q 不會顯示，網頁不變
 # 連結格式照蝦皮官方說明 https://help.shopee.tw/portal/10/article/172901 ：s.shopee.tw/an_redir?origin_link=…&affiliate_id=…&sub_id=…
 from urllib.parse import quote
-SJ=json.loads((B/'shop.json').read_text(encoding='utf-8'));SH={};PG=('index.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
+SJ=json.loads((B/'shop.json').read_text(encoding='utf-8'));SH={};PG=('index.html','ultegra-stradic.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
 if not re.fullmatch(r'\d*',SJ['id']): err.append('shop.json：id 只能是數字')
 def shop(q,sub): return 'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(q),safe='')+'&affiliate_id='+SJ['id']+'&sub_id=fishing-'+sub
 # 新品卡片的搜尋字：捲線器用品牌加型號，其他用品牌加中文種類（日文商品名在蝦皮多半搜不到）
@@ -63,7 +63,7 @@ footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr 1fr}.f2 input{grid-column:1/-1}header .b{width:100%}.g{grid-template-columns:minmax(0,1fr)}}'''
 WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q75 4 150 24T300 24T450 24T600 24T750 24T900 24T1050 24T1200 24V46H0Z" fill="#fff"/></svg>'
 def page(f,title,desc,hero,body,js=''):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f);sh=SH.get(f,[])
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('ultegra-stradic.html','ULTEGRA 比 STRADIC'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f);sh=SH.get(f,[])
     if sh:
         a,m,b=body.rpartition('</main>') if f=='index.html' else body.partition('</table></div>');assert m
         if f!='index.html': a,m=a+m,''
@@ -83,7 +83,7 @@ chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button 
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
 f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}{"。「蝦皮找」是分潤連結，你從那裡購買，本站可能會收到佣金；搜尋結果是同類商品，不一定有這一款。" if SJ["id"] else ""}</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
-<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div><div class="box"><h3>捲線器該上油還是上脂？</h3><p>SHIMANO 和 DAIWA 對同一個部位的說法不一樣，照部位並排給你看。<a href="reel-oil.html">看對照表</a></p></div></main>''',
+<main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>ULTEGRA 和 STRADIC 怎麼選？</h3><p>同型號的線容量、收線速度和煞車力都一樣，差在重量、價格和用料。<a href="ultegra-stradic.html">看比較</a></p></div><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div><div class="box"><h3>捲線器該上油還是上脂？</h3><p>SHIMANO 和 DAIWA 對同一個部位的說法不一樣，照部位並排給你看。<a href="reel-oil.html">看對照表</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
 # EXIST 比較
 N={r[0]:r for r in D['exist27']};assert len(N)==24
@@ -176,6 +176,24 @@ f'''<main class="in txt"><h2>紡車捲線器：照部位看</h2><p>油比較稀�
 <h2>上油之前，先洗乾淨</h2><p>這是 SHIMANO 紡車教學的順序，其他牌子請看說明書。</p><ul><li><b>1. 洗：</b>線杯不要拆，煞車輕輕鎖緊，用自來水沖。不要泡水，不要用溫水，沖的時候不要轉握把。</li><li><b>2. 乾：</b>擦乾後放在陰涼通風的地方。不要曬太陽、吹熱風，也不要用噴氣罐吹水。</li><li><b>3. 上油：</b>只上看得到的地方，不要拆開機身，多的擦掉。</li></ul>
 <h2>多久要送修保養？</h2><ul><li><b>DAIWA：</b>建議一年一次。</li><li><b>SHIMANO：</b>教學寫一般一年一次，常釣的人大約半年一次；油品表那頁則寫以半年一次為準。</li><li><b>掉進海裡：</b>SHIMANO 建議直接送去拆洗。</li></ul>
 <h2>資料來源</h2><ul>{o3}</ul><p>查詢日期：{zd}。以上用自己的話整理，沒有實際測試過這些油品。台灣賣的油品和送修方式，請問代理商或店家。</p></main>''')
+# ULTEGRA 和 STRADIC，資料在 ultegra.json
+T=json.loads((B/'ultegra.json').read_text(encoding='utf-8'));A={x[0]:x for x in T['ultegra']};S2={x[0]:x for x in T['stradic']};C2=[k for k in A if k in S2]
+assert all(A[k][i]==S2[k][i] for k in C2 for i in (1,2,4,5)) and len(C2)==9
+td='、'.join
+dj=lambda d:'{} 年 {} 月 {} 日'.format(*map(int,d.split('-')))
+dw=[S2[k][3]-A[k][3] for k in C2];dp=[S2[k][7]-A[k][7] for k in C2]
+u1=''.join(f'<tr><td>{k}</td><td>{A[k][3]} g</td><td>{S2[k][3]} g<small>重 {S2[k][3]-A[k][3]} g</small></td><td>{A[k][7]:,}</td><td>{S2[k][7]:,}<small>多 {S2[k][7]-A[k][7]:,}</small></td></tr>' for k in C2)
+u2=''.join(f'<tr><td>{n} {x[0]}</td><td>{x[1]}</td><td>{x[5]} cm</td><td>{x[2]} kg</td><td>{x[3]} g</td><td>{x[4]}</td><td>{x[7]:,}</td></tr>' for n,L3 in (('ULTEGRA',T['ultegra']),('STRADIC',T['stradic'])) for x in L3)
+page('ultegra-stradic.html','ULTEGRA 和 STRADIC 差在哪？路亞捲線器怎麼選','SHIMANO 25 ULTEGRA 和 23 STRADIC 同型號並排：重量差幾克、定價差多少、哪些規格一樣，以及 2500、C3000、4000 和 HG、XG 怎麼選。',
+f'<h1>ULTEGRA 和 STRADIC 差在哪？</h1><p>同一個型號，兩顆的線容量、收線長度、齒輪比和最大煞車力都一樣。STRADIC 多了金屬機身、耐磨的煞車墊片和 1 顆軸承，但比較重，日本定價也多 {min(dp):,} 到 {max(dp):,} 日圓。預算有限先看 ULTEGRA；常釣、常用煞車再考慮 STRADIC。</p>',
+f'''<main class="in txt"><h2>同型號直接比</h2><p>這是兩個系列都有的 {len(C2)} 個型號。價格是日本未稅定價（日圓），不是台灣售價。手機上可以左右滑動表格。</p>
+<div class="sc"><table><thead><tr><th>型號</th><th>25 ULTEGRA<br>自重</th><th>23 STRADIC<br>自重</th><th>ULTEGRA<br>定價</th><th>STRADIC<br>定價</th></tr></thead><tbody>{u1}</tbody></table></div>
+<h2>多花的錢買到什麼？</h2><ul><li><b>機身材料：</b>STRADIC 官網列出 HAGANE 機身，也就是金屬機身，主打不容易變形。ULTEGRA 沒有列這一項，列的是 CI4+ 這種輕量材料，自重也比較輕。</li><li><b>煞車墊片：</b>STRADIC 有 DURACROSS。官網說耐磨程度是以前墊片的 10 倍以上，這是 SHIMANO 自己的測試。ULTEGRA 沒有列。</li><li><b>軸承：</b>STRADIC 是 6/1 顆，ULTEGRA 是 5/1 顆。</li><li><b>一樣都有的：</b>INFINITYCROSS 齒輪、INFINITYDRIVE、防纏線的 ANTI-TWIST FIN 和 X-PROTECT 防水。</li></ul>
+<h2>你適合哪一顆？</h2><ul><li><b>第一顆路亞捲線器、一個月釣一兩次：</b>先看 ULTEGRA。基本規格一樣，省下的錢可以買線和餌。</li><li><b>在意重量：</b>ULTEGRA 每個型號都輕 {min(dw)} 到 {max(dw)} g。</li><li><b>常釣、常讓魚拉線出去：</b>STRADIC 的耐磨墊片和金屬機身比較有意義。</li><li><b>想要中間速度的 MHG：</b>這兩個系列只有 STRADIC 有 3000MHG 和 4000MHG。</li></ul><p>這是照規格推論的，我們沒有實際用過這兩顆。轉起來的手感，要到店裡試了才知道。</p>
+<h2>2500、C3000、4000 怎麼選？</h2><ul><li><b>2500SHG：</b>PE 0.8 號可以捲 150 m，適合用細線。最大煞車力只有 4 kg。</li><li><b>C3000 系列：</b>PE 1.5 號可以捲 270 m，最大煞車力 9 kg，線的選擇比較廣。官網說 STRADIC 選不出尺寸時，先看 C3000HG。</li><li><b>4000 系列：</b>PE 1.5 號可以捲 320 m，最大煞車力 11 kg，但重了 45 到 50 g，適合岸拋較重的餌。</li></ul><p>不確定要捲幾號線，可以先查<a href="pe-line.html">PE 線號數和磅數</a>；竿子的餌重看<a href="rod-power.html">ML、M 差在哪</a>。</p>
+<h2>HG、XG、S 是什麼意思？</h2><ul><li><b>沒有字母：</b>收線最慢。C3000 轉一圈收 {A['C3000'][5]} cm。</li><li><b>HG：</b>比較快，C3000HG 一圈 {A['C3000HG'][5]} cm。</li><li><b>XG：</b>最快，C3000XG 一圈 {A['C3000XG'][5]} cm，但轉起來也比較重。</li><li><b>S：</b>線杯比較淺，給細線用。</li><li><b>前面的 C：</b>機身用小一號的，例如 C3000 是比較小的機身配 3000 的線杯。</li></ul>
+<h2>全部型號</h2><div class="sc"><table><thead><tr><th>型號</th><th>齒輪比</th><th>每圈收線</th><th>最大煞車力</th><th>自重</th><th>PE 線容量（號-m）</th><th>未稅定價</th></tr></thead><tbody>{u2}</tbody></table></div>
+<h2>資料來源</h2><ul><li>SHIMANO 日本官網：<a href="https://fish.shimano.com/ja-JP/product/reel/hanyouspinning/a075f00003slwxfqas.html" rel="noopener">25 ULTEGRA</a>（{dj(T["checked"]["ultegra"])}的內容）</li><li>SHIMANO 日本官網：<a href="https://fish.shimano.com/ja-JP/product/reel/hanyouspinning/a075f00003slvodqas.html" rel="noopener">23 STRADIC</a>（{dj(T["checked"]["stradic"])}查詢）</li></ul><p>台灣賣的型號和價格可能不同，購買前請再確認。買之後怎麼保養，看<a href="reel-oil.html">捲線器上什麼油</a>。</p></main>''')
 (O/'style.css').write_text(CSS,encoding='utf-8')
 # 舊網址轉址
 R=B.parent/'reel'
