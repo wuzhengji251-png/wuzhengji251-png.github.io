@@ -20,6 +20,12 @@ for x in I:
     if k in seen: err.append(t+'：重複')
     seen.add(k)
 if G['checked']>(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=8)).date().isoformat(): err.append('查詢日期是未來')
+# 分潤連結在 shop.json：{"頁面檔名":[{"name":"顯示文字","url":"蝦皮分潤連結"}]}。沒有連結的頁面完全不變；有連結的頁面會自動標明分潤
+SH=json.loads((B/'shop.json').read_text(encoding='utf-8'));PG=('index.html','exist-27-22.html','pe-line.html','rod-power.html','reel-oil.html')
+for f,v in SH.items():
+    if f not in PG: err.append(f+'：shop.json 沒有這個頁面')
+    for x in v:
+        if not x.get('name') or not re.match(r'https://(s\.shopee\.tw|shope\.ee)/\w',x.get('url','')): err.append(f+'：要有名稱，而且網址要是蝦皮分潤短連結')
 if err: print('沒有通過：\n'+'\n'.join(err));sys.exit(1)
 I.sort(key=lambda x:(x['m'],CATS.index(x['cat']),x['brand']))
 U='https://wuzhengji251-png.github.io/fishing/';ck='{} 年 {} 月 {} 日'.format(*map(int,G['checked'].split('-')))
@@ -38,12 +44,15 @@ footer{background:var(--sky);padding-block:24px;font-size:15px;color:var(--mut)}
 @media(max-width:600px){.f2{grid-template-columns:1fr 1fr}.f2 input{grid-column:1/-1}header .b{width:100%}.g{grid-template-columns:minmax(0,1fr)}}'''
 WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q75 4 150 24T300 24T450 24T600 24T750 24T900 24T1050 24T1200 24V46H0Z" fill="#fff"/></svg>'
 def page(f,title,desc,hero,body,js=''):
-    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f)
+    nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f);sh=SH.get(f,[])
+    if sh:
+        a,m,b=body.rpartition('</main>');assert m
+        body=a+'<div class="box"><h3>到蝦皮看價格</h3><p>以下是分潤連結。你從這裡購買，本站可能會收到佣金。</p><ul>'+''.join(f'<li><a href="{E(x["url"])}" rel="sponsored noopener">{E(x["name"])}</a></li>' for x in sh)+'</ul></div>'+m+b
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><link rel="stylesheet" href="style.css"></head>
 <body><header><div class="in"><a class="b" href="index.html">釣具新品日曆</a>{nav}</div></header><div class="hero"><div class="in">{hero}</div>{WAVE}</div>{body}
-<footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，目前沒有放廣告或分潤連結。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
+<footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，{'本頁有蝦皮分潤連結，沒有放廣告' if sh else '本頁沒有放廣告或分潤連結' if any(SH.values()) else '目前沒有放廣告或分潤連結'}。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def card(x):
     k={'新品':'<span class="k">全新</span>','加款':'<span class="k a">加款、加色</span>','':''}[x['kind']]
     return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div></article>'''
