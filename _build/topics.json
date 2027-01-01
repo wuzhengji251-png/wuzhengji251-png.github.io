@@ -54,6 +54,11 @@
    "t": "2026-12-31 22:30",
    "angle": "捲線器型號比較（ULTEGRA 和 STRADIC，做成網頁）",
    "note": "老闆要求加快找人來看，上線 1 頁（ultegra-stradic.html），比每週上限多 1 頁，之後照原本上限。STRADIC 用官網當天頁面，ULTEGRA 用官網 12/23 的存檔內容"
+  },
+  {
+   "t": "2027-01-01 11:20",
+   "angle": "岸拋鐵板裝備怎麼選（竿子硬度、鐵板克數、PE 號數）",
+   "note": "收了 1 題（待做）。最近 7 天已上線 4 頁，超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次（DAIWA 日本官網規格表，讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
   }
  ],
  "topics": [
@@ -156,6 +161,20 @@
     "https://www.ptt.cc/bbs/FishShrimp/M.1318488875.A.5DE.html"
    ],
    "why": "Mobile01 有一串標題直接是軟絲木蝦選購，另外 Mobile01 和 PTT 各有一串標題在問軟絲入門裝備；號數和沉降速度的細問是整理時加上的，標題沒有直接問到。如果廠商規格讀得到，可以把各號數的重量和沉降速度並排。DAIWA エメラルダス ピーク的官網頁（9jf0u38）已不存在，做頁前要先另找讀得到的廠商規格頁",
+   "status": "待做",
+   "page": "",
+   "date": "",
+   "first": true
+  },
+  {
+   "q": "新手岸拋鐵板，竿子怎麼選？M、MH、H 各能丟幾克鐵板、配幾號 PE 線？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=6894088",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4353836",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4610229",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1467561176.A.FEE.html"
+   ],
+   "why": "Mobile01 三串和 PTT 一串的標題都在問新手岸拋或鐵板的裝備、釣竿；硬度、鐵板克數和線號的細問是整理時加上的，標題沒有直接問到。DAIWA 日本官網的岸拋鐵板竿規格表讀得到（https://www.daiwa.com/jp/product/xgv540t），有 96M、96MH、100MH、96H 的鐵板重量、適合 PE 號數、長度和自重，可以並排成對照表。和 rod-power.html 有部分重疊，做頁時要專講岸拋鐵板並互相連結；捲線器番數還沒找廠商資料",
    "status": "待做",
    "page": "",
    "date": "",
