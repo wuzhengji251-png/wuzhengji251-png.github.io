@@ -59,6 +59,11 @@
    "t": "2027-01-01 11:20",
    "angle": "岸拋鐵板裝備怎麼選（竿子硬度、鐵板克數、PE 號數）",
    "note": "收了 1 題（待做）。最近 7 天已上線 4 頁，超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次（DAIWA 日本官網規格表，讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
+  },
+  {
+   "t": "2027-01-01 18:19",
+   "angle": "釣蝦竿怎麼選（軟竿和硬竿、長度）",
+   "note": "收了 1 題（待做）。最近 7 天已上線 4 頁，超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次（DAIWA 台灣官網蝦竿規格表，讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
   }
  ],
  "topics": [
@@ -175,6 +180,21 @@
     "https://www.ptt.cc/bbs/FishShrimp/M.1467561176.A.FEE.html"
    ],
    "why": "Mobile01 三串和 PTT 一串的標題都在問新手岸拋或鐵板的裝備、釣竿；硬度、鐵板克數和線號的細問是整理時加上的，標題沒有直接問到。DAIWA 日本官網的岸拋鐵板竿規格表讀得到（https://www.daiwa.com/jp/product/xgv540t），有 96M、96MH、100MH、96H 的鐵板重量、適合 PE 號數、長度和自重，可以並排成對照表。和 rod-power.html 有部分重疊，做頁時要專講岸拋鐵板並互相連結；捲線器番數還沒找廠商資料",
+   "status": "待做",
+   "page": "",
+   "date": "",
+   "first": true
+  },
+  {
+   "q": "新手第一支蝦竿怎麼選？硬竿和軟竿差在哪、要買幾尺？",
+   "sources": [
+    "https://www.mobile01.com/topicdetail.php?f=579&t=2953153",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=1635171",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1361027583.A.12D.html",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1724487038.A.887.html",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1680861777.A.81A.html"
+   ],
+   "why": "Mobile01 兩串、PTT 三串的標題都在問蝦竿怎麼選、軟硬差別或適合多長。DAIWA 台灣官網的蝦竿規格表讀得到（https://www.daiwa.com/tw/product/stzizfd），有 91H、95H 的全長、自重、先徑和建議售價，可以並排並換算成尺。規格表沒有調性欄；95H 月見 210/240 出現兩列，只有售價和條碼不同，做頁前要核對。另外要再找軟調蝦竿的廠商規格，才能比較軟硬",
    "status": "待做",
    "page": "",
    "date": "",
