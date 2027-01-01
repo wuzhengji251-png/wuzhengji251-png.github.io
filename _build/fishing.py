@@ -68,8 +68,8 @@ WAVE='<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><
 def page(f,title,desc,hero,body,js=''):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==f else ""}>{t}</a>' for h,t in [('index.html','全部新品'),('ultegra-stradic.html','ULTEGRA 比 STRADIC'),('exist-27-22.html','27 EXIST 比 22'),('pe-line.html','PE 線幾號幾磅'),('rod-power.html','ML、M 竿差在哪'),('reel-oil.html','捲線器上什麼油')]);url=U+('' if f=='index.html' else f);sh=SH.get(f,[])
     if sh:
-        a,m,b=body.rpartition('</main>') if f=='index.html' else body.partition('</table></div>');assert m
-        if f!='index.html': a,m=a+m,''
+        a,m,b=body.partition('<main class="in">') if f=='index.html' else body.partition('</table></div>');assert m
+        a,m=a+m,''
         body=a+'<div class="box"><h3>到蝦皮看價格</h3><p>以下是分潤連結。你從這裡購買，本站可能會收到佣金。</p><ul>'+''.join(f'<li><a href="{E(x["url"])}" rel="sponsored noopener">{E(x["name"])}</a></li>' for x in sh)+'</ul></div>'+m+b
     (O/f).write_text(f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -78,13 +78,13 @@ def page(f,title,desc,hero,body,js=''):
 <footer><div class="in"><p>價格是日本未稅定價（日圓），不是台灣售價。規格和上市時間可能更改，購買前請看官網。</p><p>由 AI 整理官網公開資料，沒有實際使用過這些產品。本站與 DAIWA、SHIMANO 無關，不是官方網站，{'本頁有蝦皮分潤連結，沒有放廣告' if sh else '本頁沒有放廣告或分潤連結' if any(SH.values()) else '目前沒有放廣告或分潤連結'}。</p><p>網站用 GoatCounter 統計瀏覽次數，不使用 Cookie。官網資料最後查詢：{ck}</p></div></footer>{f"<script>{js}</script>" if js else ""}<script data-goatcounter="https://fishing-tw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>''',encoding='utf-8')
 def card(x):
     k={'新品':'<span class="k">全新</span>','加款':'<span class="k a">加款、加色</span>','':''}[x['kind']]
-    return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div>{f'<a class="s" href="{E(shop(term(x),"card"))}" rel="sponsored noopener">蝦皮找「{E(term(x))}」</a>' if SJ['id'] else ''}</article>'''
+    return f'''<article class="c" data-c="{x['cat']}" data-b="{x['brand']}" data-k="{x['kind']}"><div class="t"><b>{x['brand']}</b><span>{x['cat']}{'・'+E(x['sub']) if x['sub'] else ''}</span>{k}</div><h3 lang="ja">{E(x['name'])}</h3>{'<p>'+E(x['note'])+'</p>' if x['note'] else ''}<div class="p"><span>¥{x['price']}</span><a href="{E(x['url'])}" rel="noopener">看官網</a></div></article>'''
 out=''
 for m in sorted({x['m'] for x in I}):
     y,n=m.split('-');L=[x for x in I if x['m']==m];out+=f'<section><h2>{y} 年 {int(n)} 月<small>{len(L)} 項</small></h2><div class="g">{"".join(map(card,L))}</div></section>'
 chips='<button aria-pressed="true" data-v="">全部</button>'+''.join(f'<button aria-pressed="false" data-v="{c}">{c}</button>' for c in CATS if any(x['cat']==c for x in I))
 page('index.html','2027 釣具新品日曆｜DAIWA、SHIMANO 捲線器、釣竿、假餌上市時間','整理 DAIWA 和 SHIMANO 官網公布的釣具新品：捲線器、釣竿、假餌、冰箱和配件的日本上市月份與定價，可依種類和品牌篩選，附官網連結。',
-f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}{"。「蝦皮找」是分潤連結，你從那裡購買，本站可能會收到佣金；搜尋結果是同類商品，不一定有這一款。" if SJ["id"] else ""}</p>',
+f'<h1>最近有什麼新釣具？</h1><p>DAIWA 和 SHIMANO 官網公布的 {len(I)} 項新品，照日本上市月份排好。只放官網查得到的，不放傳聞。</p><p class="up">官網資料最後查詢：{ck}。</p>',
 f'''<div class="bar"><div class="in"><div class="chips" role="group" aria-label="種類">{chips}</div><div class="f2"><input id="q" type="search" placeholder="搜尋名稱，例如 EXIST、香魚" aria-label="搜尋"><select id="b" aria-label="品牌"><option value="">全部品牌</option><option>DAIWA</option><option>SHIMANO</option></select><select id="k" aria-label="新品類型"><option value="">新品和加款</option><option value="新品">只看全新</option></select></div></div></div>
 <main class="in">{out}<p class="none" id="n" hidden>沒有符合的釣具，換個條件試試。</p><div class="box"><h3>ULTEGRA 和 STRADIC 怎麼選？</h3><p>同型號的線容量、收線速度和煞車力都一樣，差在重量、價格和用料。<a href="ultegra-stradic.html">看比較</a></p></div><div class="box"><h3>27 EXIST 值得換嗎？</h3><p>我們把 27 和 22 的規格逐款並排，連重量差幾克都算好了。<a href="exist-27-22.html">看比較</a></p></div><div class="box"><h3>PE 線幾號是幾磅？</h3><p>4 款 PE 線的官網磅數並排，也可以從磅數反查號數。<a href="pe-line.html">看對照表</a></p></div><div class="box"><h3>路亞竿的 ML、M 差在哪？</h3><p>同樣寫 ML，不同種類的竿子能丟的餌重差很多。把官網規格並排給你看。<a href="rod-power.html">看比較</a></p></div><div class="box"><h3>捲線器該上油還是上脂？</h3><p>SHIMANO 和 DAIWA 對同一個部位的說法不一樣，照部位並排給你看。<a href="reel-oil.html">看對照表</a></p></div></main>''',
 '''const $=s=>[...document.querySelectorAll(s)],id=i=>document.getElementById(i);let c='';const go=()=>{const q=id('q').value.trim().normalize('NFKC').toLowerCase(),b=id('b').value,k=id('k').value;let t=0;$('section').forEach(s=>{let n=0;s.querySelectorAll('.c').forEach(e=>{const ok=(!c||e.dataset.c===c)&&(!b||e.dataset.b===b)&&(!k||e.dataset.k===k)&&(!q||e.textContent.normalize('NFKC').toLowerCase().includes(q));e.hidden=!ok;e.style.display=ok?'':'none';n+=ok});s.hidden=!n;s.querySelector('small').textContent=n+' 項';t+=n});id('n').hidden=t>0};$('.chips button').forEach(x=>x.onclick=()=>{c=x.dataset.v;$('.chips button').forEach(y=>y.setAttribute('aria-pressed',y===x));go()});id('q').oninput=id('b').onchange=id('k').onchange=go;go()''')
