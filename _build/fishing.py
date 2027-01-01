@@ -40,7 +40,10 @@ def term(x):
 for f,v in SJ['pages'].items():
     if f not in PG: err.append(f+'：shop.json 沒有這個頁面')
     for x in v:
-        if x.get('q'):
+        if x.get('shop'):
+            if not re.fullmatch(r'[\w.]+',x['shop']) or not x.get('name'): err.append(f+'：shop 要填蝦皮賣場帳號，還要有 name')
+            elif SJ['id']: SH.setdefault(f,[]).append({'name':x['name'],'url':'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/'+x['shop'],safe='')+'&affiliate_id='+SJ['id']+'&sub_id=fishing-shop'})
+        elif x.get('q'):
             if SJ['id']: SH.setdefault(f,[]).append({'name':'在蝦皮搜尋「'+x['q']+'」','url':shop(x['q'],re.sub(r'\W','',f[:-5]))})
         elif x.get('name') and re.match(r'https://(s\.shopee\.tw|shope\.ee)/\w',x.get('url','')): SH.setdefault(f,[]).append(x)
         else: err.append(f+'：要有 q，或名稱加蝦皮分潤短連結')
