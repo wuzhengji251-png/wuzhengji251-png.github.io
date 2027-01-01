@@ -19,7 +19,7 @@
 - **抹布：** 準備兩種顏色，廚房和浴室分開。
 
 買之前看一下瓶子背面的成分和警語，用量也照上面寫的。
-[花王旗艦館（蝦皮，魔術靈系列）](https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fshop%2F129737734&affiliate_id=16399680043&sub_id=vocus-clean)
+[花王旗艦館（蝦皮，魔術靈系列）](https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fkao_taiwan&affiliate_id=16399680043&sub_id=vocus-clean)
 
 ## 打掃的時候
 1. 開窗、開抽風扇，門不要關。
