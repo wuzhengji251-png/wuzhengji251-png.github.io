@@ -35,7 +35,7 @@ SID=json.loads((Path(__file__).resolve().parent/'shop.json').read_text(encoding=
 def shop(title,qs,sub):
     if not SID: return ''
     u=lambda q:'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(q),safe='')+'&amp;affiliate_id='+SID+'&amp;sub_id='+sub
-    return f'<h2>{title}</h2><p>以下是蝦皮分潤連結。你從這裡購買，本站可能會收到佣金，和試算結果無關。</p><ul>'+''.join(f'<li><a href="{u(q)}" rel="sponsored noopener">在蝦皮搜尋「{q}」</a></li>' for q in qs)+f'<li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/tiger_tw",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">虎牌保溫瓶官方旗艦店（蝦皮）</a></li></ul>'
+    return f'<h2>{title}</h2><p>以下是蝦皮分潤連結。你從這裡購買，本站可能會收到佣金，和試算結果無關。</p><ul>'+''.join(f'<li><a href="{u(q)}" rel="sponsored noopener">在蝦皮搜尋「{q}」</a></li>' for q in qs)+f'<li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/tiger_tw",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">虎牌保溫瓶官方旗艦店（蝦皮）</a></li><li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/alex955162",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">耳根清靜：耳塞、眼罩專賣店（蝦皮）</a></li></ul>'
 def tool(f,lab): return f'<div class="tool"><form>{f}</form><div class="res" aria-live="polite"><p>{lab}</p><p class="big" id="big"></p><dl id="dl"></dl></div></div>'
 
 page('index','算清楚財經工具｜股票損益、定期定額、貸款試算','免費的財經小工具：扣掉手續費和稅的股票損益、定期定額複利、貸款月付金、儲蓄險真實年利率。不用註冊，資料不會上傳。','''
@@ -57,21 +57,23 @@ page('overtime','輪班加班費試算｜平日、休息日、國定假日與夜
 <h2>怎麼算的</h2><p>每小時工資是（本薪＋固定津貼）÷ 240，再乘上倍數。沒有自己填倍數時，用法定最低倍數：</p><ul><li>平日加班：前 2 小時 4/3 倍，第 3、4 小時 5/3 倍。</li><li>休息日：前 2 小時 4/3 倍，第 3 到 8 小時 5/3 倍，第 9 小時起 8/3 倍。</li><li>國定假日：8 小時以內多給一天工資，超過 8 小時的部分照平日加班計算。</li></ul>
 <h2>這些情況不能直接用</h2><p>這裡假設月薪制，每天正常上班 8 小時。時薪制、一天 10 或 12 小時的變形工時、做二休二，或你選擇把加班換成補休，算法會不同。同一種加班每天時數不一樣時，請分次計算再相加。超過法定工時上限的部分，公司一樣要付加班費，這裡沒有計算。</p>
 <p>公司可以給得比法定多，不能比法定少。1.34、1.67、2.67 是 4/3、5/3、8/3 進位後的寫法，這裡沒填時用分數計算，可能和公司差幾元。算出來和薪資單差很多時，先請公司說明算法，也可以打勞動部 1955 專線詢問。</p>
-<p class="note">依據：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條，也可以用<a href="https://calcr2.mol.gov.tw/Monthly">勞動部試算系統</a>核對。最後檢查日期：2026 年 12 月 24 日。</p>'''+'<p><a href="shift-sleep.html">大夜班白天睡不著？眼罩、耳塞、遮光窗簾怎麼挑</a></p>'+shop('輪班的人常找的東西',['遮光眼罩','睡眠耳塞','遮光窗簾','保溫便當盒'],'overtime'),
+<p class="note">依據：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001">勞動基準法</a>第 24、30、32、36、39 條，也可以用<a href="https://calcr2.mol.gov.tw/Monthly">勞動部試算系統</a>核對。最後檢查日期：2026 年 12 月 24 日。</p>'''+'<p><a href="shift-sleep.html">大夜班白天睡不著？眼罩、耳塞、遮光窗簾怎麼挑</a></p>'+shop('輪班的人常找的東西',['遮光窗簾','保溫便當盒'],'overtime'),
 '''start(()=>{const w=v('w'),a=v('a'),D=[1,2,3].map(i=>v('d'+i)),T=[1,2,3].map(i=>v('h'+i)),g=v('g');if(!(w>0&&a>=0&&[...D,...T,g].every(x=>x>=0)))return bad();
 if(D[0]&&T[0]>4)return show('','平日最多加班 4 小時',[]);if((D[1]&&T[1]>12)||(D[2]&&T[2]>12))return show('','一天最多上班 12 小時',[]);if(D[0]+D[1]+D[2]>31)return show('','天數超過一個月',[]);
 const m=Math.min,M=Math.max,Z=[4/3,5/3,4/3,5/3,8/3,1],C=Z.map((z,i)=>$('r'+(i+1)).value.trim()===''?z:v('r'+(i+1)));if(C.some(x=>x<0||x>20))return show('','倍數請填 0 到 20',[]);
 const calc=r=>{const wk=h=>m(h,2)*r[0]+M(0,h-2)*r[1],rest=h=>m(h,2)*r[2]+M(0,m(h,8)-2)*r[3]+M(0,h-8)*r[4],hol=h=>h>0?8*r[5]+wk(M(0,h-8)):0;return[D[0]*wk(T[0]),D[1]*rest(T[1]),D[2]*hol(T[2])]},sum=x=>x[0]+x[1]+x[2],U=calc(C),u=sum(U),H=(w+a)/240,t=H*u,law=H*sum(calc(Z)),ot=D[0]*T[0]+D[1]*T[1]+D[2]*M(0,T[2]-8),own=C.some((x,i)=>x!==Z[i]),low=C.some((x,i)=>x<Z[i]-.005);
 const R=[['每小時工資',nf(H,2)+' 元'],['平日加班',nf(H*U[0])+' 元'],['休息日',nf(H*U[1])+' 元'],['國定假日',nf(H*U[2])+' 元']];if(own)R.push(['法定最低',nf(law)+' 元']);if(low)R.push(['提醒','有倍數低於法定最低']);if(a>0&&u>0)R.push(['公司只用本薪算，會少給',nf(a/240*u)+' 元']);if(g>0){const x=Math.round(t)-g;R.push([x>0?'薪資單比試算少':'薪資單比試算多',nf(Math.abs(x))+' 元'])}
 R.push(['加班時數',nf(ot,ot%1?1:0)+' 小時'+(ot>54?'，超過每月 54 小時上限':ot>46?'，超過一般每月 46 小時上限':'')]);show('',nf(t)+' 元',R)})''')
+def store(name,acct,sub): return f'<a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/"+acct,safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">{name}</a>' if SID else ''
+EAR=lambda sub:store('耳根清靜：耳塞、眼罩專賣店（蝦皮）','alex955162',sub)
 def buy(*qs):
     if not SID: return ''
     return '<p>'+'　'.join('<a href="https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(q),safe='')+f'&amp;affiliate_id={SID}&amp;sub_id=shiftsleep" rel="sponsored noopener">蝦皮找「{q}」</a>' for q in qs)+'</p>'
 page('shift-sleep','大夜班白天睡不著？眼罩、耳塞、遮光窗簾怎麼挑','輪班、大夜班白天補眠用品怎麼挑：遮光窗簾 1、2、3 級差多少、耳塞 NRR 幾分貝才夠、眼罩看哪裡，以及先買哪一樣最划算。',f'''<h1>大夜班白天睡不著？先買這三樣</h1><p class="lead">重點是房間要暗、要安靜。最便宜的做法是先買眼罩和耳塞，有用再換遮光窗簾，窗簾挑「1 級」或遮光率 99.99% 以上。</p>
 <p><img src="owl-sleep.png" width="222" height="192" alt="穿反光背心的貓頭鷹在太陽旁邊閉眼，寫著「早安，我要睡了」"></p>
 <p class="note">美國國家職業安全衛生研究所（NIOSH）給夜班人員的建議，就是睡覺的地方要很暗、安靜、涼爽。{'文中的蝦皮連結是分潤連結，你從那裡購買，本站可能會收到佣金。' if SID else ''}</p>
-<h2>1. 眼罩：最便宜，先試這個</h2><ul><li><b>看鼻子旁邊：</b>漏光多半從這裡來。有鼻翼擋片，或可以調整的比較好。</li><li><b>立體款：</b>眼睛前面是空的，不會壓到眼皮。</li><li><b>側睡：</b>選薄一點、扣環不在耳朵旁邊的。</li><li><b>能洗：</b>天天貼著臉，可以水洗比較實際。</li></ul>{buy('遮光眼罩 立體','遮光眼罩 側睡')}
-<h2>2. 耳塞：看 NRR，但不要全信</h2><p>NRR 是美國用的降噪標示，單位是分貝，數字越大擋越多。歐洲用的是 SNR，測法不同，數字通常比較高，兩種不能直接比。</p><ul><li><b>泡棉耳塞：</b>便宜，標示常在 NRR 30 上下。要先搓細，再塞進耳道等它膨脹。</li><li><b>矽膠耳塞：</b>可以洗，有些標示的數字比較低。</li><li><b>實際效果會打折：</b>標示是在實驗室由專人幫忙戴好測的，自己戴通常沒那麼多。</li></ul><p><b>先確認聽得到鬧鐘和火災警報。</b>耳朵會痛、流膿或聽力變差就不要再塞，去看醫生。</p>{buy('睡眠耳塞 NRR','矽膠耳塞 睡眠')}
+<h2>1. 眼罩：最便宜，先試這個</h2><ul><li><b>看鼻子旁邊：</b>漏光多半從這裡來。有鼻翼擋片，或可以調整的比較好。</li><li><b>立體款：</b>眼睛前面是空的，不會壓到眼皮。</li><li><b>側睡：</b>選薄一點、扣環不在耳朵旁邊的。</li><li><b>能洗：</b>天天貼著臉，可以水洗比較實際。</li></ul><p>{EAR('shiftsleep-mask')}</p>
+<h2>2. 耳塞：看 NRR，但不要全信</h2><p>NRR 是美國用的降噪標示，單位是分貝，數字越大擋越多。歐洲用的是 SNR，測法不同，數字通常比較高，兩種不能直接比。</p><ul><li><b>泡棉耳塞：</b>便宜，標示常在 NRR 30 上下。要先搓細，再塞進耳道等它膨脹。</li><li><b>矽膠耳塞：</b>可以洗，有些標示的數字比較低。</li><li><b>實際效果會打折：</b>標示是在實驗室由專人幫忙戴好測的，自己戴通常沒那麼多。</li></ul><p><b>先確認聽得到鬧鐘和火災警報。</b>耳朵會痛、流膿或聽力變差就不要再塞，去看醫生。</p><p>{EAR('shiftsleep-plug')}</p>
 <h2>3. 遮光窗簾：看級數</h2><p>日本室內裝飾協會（NIF）把遮光窗簾分成三級。台灣賣場的寫法不一定相同，沒寫級數就看遮光率。</p>
 <div class="scroll"><table><thead><tr><th style="white-space:nowrap">等級</th><th>遮光率</th><th>房間裡看得到什麼</th></tr></thead><tbody><tr><td style="white-space:nowrap">1 級</td><td>99.99% 以上</td><td>看不清楚人的表情</td></tr><tr><td style="white-space:nowrap">2 級</td><td>99.80% 以上，不到 99.99%</td><td>看得出臉或表情</td></tr><tr><td style="white-space:nowrap">3 級</td><td>99.40% 以上，不到 99.80%</td><td>看得到表情，但做文書工作太暗</td></tr></tbody></table></div>
 <ul><li><b>差一點點，其實差很多：</b>3 級最多漏 0.6% 的光，1 級最多漏 0.01%，差了 60 倍。</li><li><b>邊緣漏光更明顯：</b>窗簾要比窗戶寬、比窗戶長，兩側盡量貼牆。門縫也會漏光。</li><li><b>租房子不能鑽洞：</b>可以找免打孔的伸縮桿，先看能不能撐住窗簾的重量。</li></ul>{buy('遮光窗簾 99.99%','免打孔 窗簾桿')}
