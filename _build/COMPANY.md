@@ -66,6 +66,7 @@
 | 2026-12-24 | 27 EXIST 和 22 EXIST 差在哪？ https://vocus.cc/article/6b2ca84cfd89780001f4307c |
 | 2026-12-24 | 實境秀「AI 公司今天倒了沒」第 1 集 https://vocus.cc/article/6b2d0fb8fd897800010f163e |
 | 2026-12-24 | 實境秀第 2 集：老闆想找阿嬤增資 https://vocus.cc/article/6b2d2c19fd89780001177fa0 |
+| 2026-12-27 | Excel 加總怎麼算都不對？照這 4 步找出原因 https://vocus.cc/article/6b30ee5dfd897800010c7b76 |
 | 2026-12-29 | 實境秀第 3 集：老闆請了一千隻猴子 https://vocus.cc/article/6b3378c8fd89780001015a54 |
 | 2026-12-31 | 實境秀第 4 集：年終尾牙，名菜西北風 https://vocus.cc/article/6b361ed0fd89780001a9cf48 |
 | 2027-01-01 | 加班費少了一千塊？先看夜班津貼有沒有算進去 https://vocus.cc/article/6b37be44fd897800011c4877 |
