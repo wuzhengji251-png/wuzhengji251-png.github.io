@@ -33,6 +33,7 @@ h1{margin:0;font-size:22px;line-height:1.05;font-weight:900}
 #go.calm{background:var(--sea);box-shadow:0 6px 0 #08606a}
 #foot{margin:14px 0 0;text-align:center;font-size:14px}#foot a{color:var(--ink);font-weight:700}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#share{margin-top:10px;min-height:44px;padding:8px 20px;border:2px solid #0c2f3d;border-radius:22px;background:#ffc94d;color:#0c2f3d;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer;pointer-events:auto}#share:focus-visible{outline:3px solid #e2361f;outline-offset:2px}
 </style></head><body>
 <main>
 <div id="stage"><canvas id="c"></canvas>
@@ -101,9 +102,15 @@ go.addEventListener('pointerdown',e=>{e.preventDefault();go.focus();press()});
 $('stage').addEventListener('pointerdown',e=>{if(e.target.id!=='snd'&&state!=='done')press()});
 for(const n of['pointerup','pointercancel','blur'])addEventListener(n,release);
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&e.target.id!=='snd'){e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&e.target.id!=='snd'&&e.target.id!=='share'){e.preventDefault();if(!e.repeat)press()}});
 addEventListener('keyup',release);
 $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='聲音：'+(sound?'開':'關')});
+function shareBtn(text){
+ const x=Object.assign(document.createElement('button'),{id:'share',type:'button',textContent:'傳給朋友看'}),url='https://wuzhengji251-png.github.io/fishing/game.html';
+ x.addEventListener('click',async()=>{
+  try{if(navigator.share){await navigator.share({title:'史上最不真實釣魚遊戲',text,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text+'\n'+url);x.textContent='已複製，貼給朋友吧'}catch(e){x.textContent='沒辦法分享，請複製網址'}});
+ return x}
 function finish(){
  state='done';timer=T+.6;const f=s.f,w=+(R(...f.w)).toFixed(f.w[1]<1?2:1);let a,b;
  if(s.end==='win'){caught=f;a=`${f.n} ${w} 公斤`;b=f.q;if(!dex.includes(f.n)){dex.push(f.n);b+='\n第一次釣到！';try{localStorage.setItem('fight-dex',JSON.stringify(dex))}catch(e){}}showBest();
@@ -111,7 +118,7 @@ function finish(){
   say('');[523,659,784].forEach((q,i)=>setTimeout(()=>beep(q,.25,.07,'triangle'),i*110));buzz([60,50,120])}
  else{a={snap:'啪！斷線了',off:'線太鬆，脫鉤了',empty:'線被拉光了'}[s.end];
   b=f.j&&f.top===undefined?`跑掉的是${f.n}。……你確定你還想要嗎？`:`跑掉的是${f.n}，但你可以跟朋友說有 ${Math.round(w*3+1)} 公斤`;say('');beep(s.end==='snap'?140:240,.3,.12,'sawtooth');buzz(200)}
- card.replaceChildren(Object.assign(document.createElement('b'),{textContent:a}),Object.assign(document.createElement('p'),{textContent:b}));card.hidden=false;btn('再來一竿')}
+ card.replaceChildren(Object.assign(document.createElement('b'),{textContent:a}),Object.assign(document.createElement('p'),{textContent:b}),shareBtn(s.end==='win'?`我釣到${f.n}，${w} 公斤。你釣到什麼？`:`我的${f.n}跑掉了。換你來釣！`));card.hidden=false;btn('再來一竿')}
 function fish(f,x,y,k,rot,shadow){
  const L=f.len*k,h=L*f.h/2;g.save();g.translate(x,y);g.rotate(rot);
  const wag=Math.sin(T*(s&&s.surge&&state==='fight'?22:9))*L*.05;
