@@ -17,7 +17,7 @@
 
 ## 3. 帶一瓶熱的
 保溫瓶看三件事：容量夠不夠一個班、杯口洗不洗得到、蓋子會不會漏。熱湯和牛奶不要放太久，當班喝完。
-[虎牌保溫瓶官方旗艦店（蝦皮）](https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Ftiger_tw&affiliate_id=16399680043&sub_id=vocus-warm)
+[膳魔師官方旗艦店（蝦皮）](https://s.shopee.tw/AAJyv5rKNT)
 
 ## 4. 暖暖包可以用，但不要貼著皮膚
 - 隔一層衣服，不要直接貼在皮膚上。

@@ -1,11 +1,11 @@
 {
  "id": "16399680043",
  "pages": {
-  "index.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
-  "ultegra-stradic.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
-  "exist-27-22.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
-  "pe-line.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
-  "rod-power.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
-  "reel-oil.html": [{"name": "漁拓釣具官方旗艦店", "shop": "etuoh322"}, {"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}]
+  "index.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
+  "ultegra-stradic.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
+  "exist-27-22.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
+  "pe-line.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
+  "rod-power.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}],
+  "reel-oil.html": [{"name": "世界釣具（台北萬華有實體店）", "shop": "weichenshih"}]
  }
 }

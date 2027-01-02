@@ -26,7 +26,7 @@
 
 ## 送實用的
 不知道對方吃什麼，就送用得到的。保溫瓶不會過期，也不怕過敏。
-[虎牌保溫瓶官方旗艦店（蝦皮）](https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Ftiger_tw&affiliate_id=16399680043&sub_id=vocus-gift)
+[膳魔師官方旗艦店（蝦皮）](https://s.shopee.tw/AAJyv5rKNT)
 
 ## 什麼時候下單
 過年前包裹很多，店家也會提早休息。**最好 1 月 20 日左右就下單**，下單前先看店家公告的最後出貨日。

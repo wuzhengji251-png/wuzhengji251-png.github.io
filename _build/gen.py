@@ -35,7 +35,7 @@ SID=json.loads((Path(__file__).resolve().parent/'shop.json').read_text(encoding=
 def shop(title,qs,sub):
     if not SID: return ''
     u=lambda q:'https://s.shopee.tw/an_redir?origin_link='+quote('https://shopee.tw/search?keyword='+quote(q),safe='')+'&amp;affiliate_id='+SID+'&amp;sub_id='+sub
-    return f'<h2>{title}</h2><p>以下是蝦皮分潤連結。你從這裡購買，本站可能會收到佣金，和試算結果無關。</p><ul>'+''.join(f'<li><a href="{u(q)}" rel="sponsored noopener">在蝦皮搜尋「{q}」</a></li>' for q in qs)+f'<li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/tiger_tw",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">虎牌保溫瓶官方旗艦店（蝦皮）</a></li><li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/alex955162",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">耳根清靜：耳塞、眼罩專賣店（蝦皮）</a></li></ul>'
+    return f'<h2>{title}</h2><p>以下是蝦皮分潤連結。你從這裡購買，本站可能會收到佣金，和試算結果無關。</p><ul>'+''.join(f'<li><a href="{u(q)}" rel="sponsored noopener">在蝦皮搜尋「{q}」</a></li>' for q in qs)+f'<li><a href="https://s.shopee.tw/AAJyv5rKNT" rel="sponsored noopener">膳魔師官方旗艦店（蝦皮）</a></li><li><a href="https://s.shopee.tw/an_redir?origin_link={quote("https://shopee.tw/alex955162",safe="")}&amp;affiliate_id={SID}&amp;sub_id={sub}" rel="sponsored noopener">耳根清靜：耳塞、眼罩專賣店（蝦皮）</a></li></ul>'
 def tool(f,lab): return f'<div class="tool"><form>{f}</form><div class="res" aria-live="polite"><p>{lab}</p><p class="big" id="big"></p><dl id="dl"></dl></div></div>'
 
 page('index','算清楚財經工具｜股票損益、定期定額、貸款試算','免費的財經小工具：扣掉手續費和稅的股票損益、定期定額複利、貸款月付金、儲蓄險真實年利率。不用註冊，資料不會上傳。','''
