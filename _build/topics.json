@@ -64,6 +64,11 @@
    "t": "2027-01-01 18:19",
    "angle": "釣蝦竿怎麼選（軟竿和硬竿、長度）",
    "note": "收了 1 題（待做）。最近 7 天已上線 4 頁，超過上限，所以沒有做網頁。搜尋 3 次、開網頁 1 次（DAIWA 台灣官網蝦竿規格表，讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
+  },
+  {
+   "t": "2027-01-02 11:20",
+   "angle": "手煞車捲線器（LBD）實不實用、和一般捲線器差在哪",
+   "note": "收了 1 題（待做）。最近 7 天已上線 4 頁，超過上限，所以沒有做網頁。搜尋 2 次、開網頁 2 次（DAIWA 台灣官網兩款 LBD 規格表，都讀得到）。討論串只依搜尋結果的標題確認提問，沒有讀內文"
   }
  ],
  "topics": [
@@ -195,6 +200,19 @@
     "https://www.ptt.cc/bbs/FishShrimp/M.1680861777.A.81A.html"
    ],
    "why": "Mobile01 兩串、PTT 三串的標題都在問蝦竿怎麼選、軟硬差別或適合多長。DAIWA 台灣官網的蝦竿規格表讀得到（https://www.daiwa.com/tw/product/stzizfd），有 91H、95H 的全長、自重、先徑和建議售價，可以並排並換算成尺。規格表沒有調性欄；95H 月見 210/240 出現兩列，只有售價和條碼不同，做頁前要核對。另外要再找軟調蝦竿的廠商規格，才能比較軟硬",
+   "status": "待做",
+   "page": "",
+   "date": "",
+   "first": true
+  },
+  {
+   "q": "磯釣要買手煞車捲線器嗎？和一般紡車捲線器差在哪？",
+   "sources": [
+    "https://www.ptt.cc/bbs/FishShrimp/M.1541813138.A.79C.html",
+    "https://www.ptt.cc/bbs/FishShrimp/M.1513740003.A.127.html",
+    "https://www.mobile01.com/topicdetail.php?f=579&t=4740424"
+   ],
+   "why": "PTT 兩串標題直接在問手煞車捲線器的實用度和使用疑問，Mobile01 一串標題在問磯釣新手怎麼選捲線器（標題沒提到手煞車）。DAIWA 台灣官網的 LBD 規格表讀得到：23CYGNUS（https://www.daiwa.com/tw/product/97ylr8c）和 26TOURNAMENT ISO（https://www.daiwa.com/tw/product/f1ybpmi），有自重、齒輪比、捲線長、捲線量、軸承和日圓未稅建議售價，可以和同廠一般紡車輪並排，差值用程式算。做頁前還要找一般紡車輪的規格，以及官方對煞車桿用法的說明",
    "status": "待做",
    "page": "",
    "date": "",
